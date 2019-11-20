@@ -199,3 +199,69 @@ render(data);
 });
 
 ```
+
+## Query in javascript 
+Nu ik de basis heb wil ik mijn query in javascript krijgen. De vorige keer was het mij ook gelukt om een query erin te krijgen alleen ik kreeg als feedback dat het wat beter kon. Ik had even de code van Mohamad bekeken, hoe hij de query inlaad en ik heb een soort gelijke code geschreven. Die ziet er zo uit: 
+```
+const mijnQuery = `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+	PREFIX dc: <http://purl.org/dc/elements/1.1/>
+	PREFIX dct: <http://purl.org/dc/terms/>
+	PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+	PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+	PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+	PREFIX gn: <http://www.geonames.org/ontology#>
+
+  SELECT ?continentLabel ?categoryLabel (COUNT(?cho) AS ?choCount) 
+    WHERE {
+         <https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower ?category .
+         ?category skos:prefLabel ?categoryLabel .
+         ?category skos:narrower* ?subcategory .
+
+          ?cho edm:isRelatedTo ?subcategory .
+          ?cho dct:spatial ?place .
+          ?place skos:exactMatch/gn:countryCode ?countryCode  .
+          FILTER(?countryCode != "ID")
+
+          <https://hdl.handle.net/20.500.11840/termmaster2> skos:narrower ?continent .
+           ?continent skos:prefLabel ?continentLabel .
+           ?continent skos:narrower* ?place .
+    } GROUP BY ?continentLabel ?categoryLabel
+    ORDER BY DESC(?choCount)`
+
+const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-13/sparql"
+
+console.log("hoi")
+
+//Deze code zo gekregen dankzij Mohamad
+//function is zo geschreven dat het herbruikbaar is. runQuery overschrijft de parameters
+function runQuery(url, query) {
+    return fetch(url + "?query=" + encodeURIComponent(query) + "&format=json")
+        .then(res => res.json())
+        .then(data => data.results.bindings)
+      	.then(results => {
+        	return results.map(result => {
+            return {
+		continent: result.continentLabel.value,
+		categorie: result.categoryLabel.value,
+		aantalObjecten: Number(result.choCount.value)
+            }
+        })
+    })
+        .catch(error => {
+            console.log(error)
+        })
+};
+
+runQuery(endpoint, mijnQuery)
+	.then(results => {
+		barChart(results)
+	});
+```
+
+Nu kan ik deze query in deze function gebruiken
+```
+function barChart(results)
+```
+
+Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to have. Maar wat hier gebeurd is het volgende: Eerst maak ik een const van mijn query en mijn endpoint. Daarna maak ik een function aan met daarin de url(endpoint) en query(mijn query). In die function fetch ik de query en word dit omgezet naar json. Dan geef ik "short-cuts" mee en die return ik door .map te gebruiken en door te gaan met de nieuwe array. Dit stukje, de derde .then, maakt de code semi algemeen. Als je dit in een nieuwe code zou zetten zou het functioneler zijn alleen bij mij crashde de code dus word dit voor mij een nice to have. Vervolgens roep ik de function aan en zeg ik dat het in de volgende function moet komen te staan.
+
