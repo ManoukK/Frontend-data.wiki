@@ -38,3 +38,15 @@
 
 #### Wat ging moeilijk?
 - Bij het filmpje liep ik op een punt een beetje vast dat mijn code niet meer deed wat ik vroeg. Uiteindelijk heb ik het laten zitten omdat het meer een nice to have is dan een must have. 
+
+## Woensdag 20/11/19
+#### Wat waren mijn stappen vandaag?
+- Vandaag heb ik mijn query geschreven, nouja dat heeft Ivo gedaan. Hij had in de query al Indonesië eruit gefilterd dus dat hoef ik niet nog eens met d3 te doen wat heel fijn is. Dit zorgt er ook voor dat de code sneller laad aangezien echt veel uit Indonesië komt. 
+- Nadat ik die query had gekregen heb ik dit in mijn javascript gezet. Dit ging wat moeizaam maar met de code van Mohamad ernaast lukte het gelukkig wel!
+
+#### Wat ging goed?
+- Uiteindelijk heb ik mijn query in mijn code gekregen!
+- Ik heb een query waar ik mijn visualisatie op kan bouwen. 
+
+#### Wat ging moeilijk?
+- Het was eerst even puzzelen om de query erin te zetten. Ik vind dat nog steeds lastig hoe dat moet. Deze logica moet nog even binnen dringen maar stukje bij beetje begin ik het te begrijpen. 
