@@ -26,3 +26,15 @@
 
 #### Wat ging moeilijk?
 - Vandaag ging niks echt moeilijk.
+
+## Dinsdag 19/11/19
+#### Wat waren mijn stappen vandaag?
+- Ik had vandaag een ander filmpje van Curran gevolgd om mijn bar chart beter te maken. https://www.youtube.com/watch?v=c3MCROTNN8g&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=9 Nu heb ik ook labels aan mijn assen en is het gelukt om de assen om te draaien. 
+- In mijn wiki heb ik al een stuk geschreven over mijn code. Hoe ik eraan kom en wat de stappen zijn die ik heb gemaakt. 
+- Ik had ook nog nagedacht over interactie in mijn bar chart. Ik wil gebruik maken van een tooltip dat als je over een bar hovert je een popup krijgt met de exacte cijfers en titel van het continent. Ook wil ik dat als je over een bar hovert dat het "oplicht". Dat de kleur van de bar en de teksten wat donkerder worden. En wil ik als interactie filters toevoegen. Dat je bepaalde continenten aan en uit kan zetten. 
+
+#### Wat ging goed?
+- Het bedenken van interacties vond ik wel goed gaan. Ik vind ook dat het nuttige interacties zijn die wat toevoegen aan mijn visualisatie. 
+
+#### Wat ging moeilijk?
+- Bij het filmpje liep ik op een punt een beetje vast dat mijn code niet meer deed wat ik vroeg. Uiteindelijk heb ik het laten zitten omdat het meer een nice to have is dan een must have. 
