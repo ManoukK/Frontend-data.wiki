@@ -290,6 +290,8 @@ const color = colorPalette();
 
 Dit was de code van Laurens die ik naar mijn eigen hand heb omgezet. Zo heb ik een andere kleur palette gekozen en de namen natuurlijk anders genoemd. Met deze code besefte ik dat de code van Curran niet meer up to date is. 
 
+![Schermafbeelding 2019-11-22 om 15 15 22](https://user-images.githubusercontent.com/45541885/69432959-ffda9200-0d3a-11ea-9804-012add2e5c83.png)
+
 ## Stacked bar chart maken 
 Om een stacked bar chart te maken heb ik het filmpje van Curran verder gekeken: https://www.youtube.com/watch?v=6Xynj_pBybc Ik vond het heel moeilijk om dit te volgen en te begrijpen! Hij ging best snel en als ik zijn code online bekeek wist ik niet zo goed wat het deed. Ik typte wel gewoon mee om te kijken of het ging werken. Uiteindelijk werkte het helemaal niet, ook niet na het trouble shooten dus ik had alles weggehaald.
 
