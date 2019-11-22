@@ -60,10 +60,23 @@ d.population = +d.population;
 render(data);
 });
 ```
-Wat ik lelijk vond aan deze code was dat je aan de linker kant alle landen had en aan de onderkant alle nummers. Ik had liever dat dit anders om was. Dat is mij gelukt door de code om te draaien (y en x assen omdraaien).  
+Wat ik lelijk vond aan deze code was dat je aan de linker kant alle landen had en aan de onderkant alle nummers. Ik had liever dat dit anders om was. Dat is mij gelukt door de code om te draaien (y en x assen omdraaien). Ik heb even in een foto gezet welke code ik heb aangepast en wat ik aan heb gepast. Zo kan je het makkelijker vergelijken. 
 
+##### Oude, eerste code
+![Schermafbeelding 2019-11-22 om 14 26 42](https://user-images.githubusercontent.com/45541885/69430452-f13dac00-0d35-11ea-8cd5-79b9d96beda0.png)
+
+##### Nieuwe code 
+![Schermafbeelding 2019-11-22 om 14 26 53](https://user-images.githubusercontent.com/45541885/69430493-04e91280-0d36-11ea-90c8-6f1adbf85286.png)
+
+Nu ziet mijn bar chart er zo uit. Het was nog best ingewikkeld om alles om te draaien maar ik heb elke keer getest en geprobeerd tot ik echt begreep hoe het werkte en toen lukte het.
+
+![Schermafbeelding 2019-11-22 om 14 41 35](https://user-images.githubusercontent.com/45541885/69430574-36fa7480-0d36-11ea-8678-654488143921.png)
+
+## Labels toegevoegd
 Daarna heb ik het volgende filmpje gekeken van Curran: https://www.youtube.com/watch?v=c3MCROTNN8g&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=9
-Hier heb ik tekst onder de assen toegevoegd. Ook heb ik de ticks onder bij de landen weggelaten. 
+Hier heb ik tekst onder de assen toegevoegd.
+
+![Schermafbeelding 2019-11-22 om 14 45 56](https://user-images.githubusercontent.com/45541885/69430868-d0c22180-0d36-11ea-82c3-436de7503e09.png)
 
 Het label van de x as heb ik met deze code geschreven:
 ```
@@ -84,6 +97,7 @@ En het label van de y as op deze manier. Ik wilde de y as 90 graden laten draaie
   .text('Aantal objecten')
   .attr('transform', `rotate(-90)`);
 ```
+
 Dit is hoe mijn code aan het einde van de dag er in het geheel eruit ziet: 
 ```
 //Basis code van https://www.youtube.com/watch?v=NlBt-7PuaLk&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=7
