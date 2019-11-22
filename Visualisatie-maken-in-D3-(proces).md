@@ -261,7 +261,8 @@ function barChart(results)
 Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to have. Maar wat hier gebeurd is het volgende: Eerst maak ik een const van mijn query en mijn endpoint. Daarna maak ik een function aan met daarin de url(endpoint) en query(mijn query). In die function fetch ik de query en word dit omgezet naar json. Dan geef ik "short-cuts" mee en die return ik door .map te gebruiken en door te gaan met de nieuwe array. Dit stukje, de derde .then, maakt de code semi algemeen. Als je dit in een nieuwe code zou zetten zou het functioneler zijn alleen bij mij crashde de code dus word dit voor mij een nice to have. Vervolgens roep ik de function aan en zeg ik dat het in de volgende function moet komen te staan.
 
 ## Onderste labels draaien zodat het past
-![Schermafbeelding 2019-11-22 om 15 21 27](https://user-images.githubusercontent.com/45541885/69433367-c9514700-0d3b-11ea-9699-f5529ea62b82.png)
+
+![Schermafbeelding 2019-11-22 om 15 31 16](https://user-images.githubusercontent.com/45541885/69434157-5b0d8400-0d3d-11ea-9419-8b11c15fea7d.png)
 
 Nu ik de basis heb zag ik dat mijn teksten over elkaar heen vallen als ik de categorie op de x as plaats. Dit wilde ik mooier maken door de teksten schuin te zetten zodat ze te lezen zijn. Ik wilde niet dat ze helemaal verticaal stonden. Aan de hand van dit voorbeeld was het me gelukt: https://bl.ocks.org/mbostock/4403522 zij hadden gebruik gemaakt van deze code
 ```
@@ -287,7 +288,7 @@ en aan de hand daarvan heb ik mijn eigen code geschreven die er zo uit ziet. Ik 
         // de anchor van de teksten staan bij start, dus onder de bar waar ze bijhoren
   	.style("text-anchor", "start");
 ```
-![Schermafbeelding 2019-11-22 om 15 28 45](https://user-images.githubusercontent.com/45541885/69433891-cc006c00-0d3c-11ea-8354-a5016f6fb75d.png)
+![Schermafbeelding 2019-11-22 om 15 30 48](https://user-images.githubusercontent.com/45541885/69434199-6fea1780-0d3d-11ea-82d2-8bdd912410b2.png)
 
 ## Kleuren toevoegen aan de bar chart
 Ik wilde kleuren van de continenten toevoegen binnen de categorieën. Ik volgde het filmpje van Curran: https://www.youtube.com/watch?v=6Xynj_pBybc Alleen deze is best outdated. Hij begon met het toevoegen van kleuren, wat mij al niet lukte. dir was de code die ik gebruikte en dus niet werkte. 
