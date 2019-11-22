@@ -334,4 +334,85 @@ Toen ik mijn oude code terug had zag ik dat het soort van wel is gelukt! Doordat
 D3 heeft nu voor elke kleur een nieuwe <rect> aangemaakt en vanuit hier wil ik een grouped bar chart maken in plaats van een stacked. Dit moet ik nog even uitvogelen maar het lijkt mij niet heel moeilijk. 
 
 ## Legenda toevoegen
-Nu ik de kleuren had wilde ik een legenda toevoegen. Dit heb ik via deze site gedaan: 
+Nu ik de kleuren had wilde ik een legenda toevoegen. Dit heb ik via deze site gedaan: https://www.d3-graph-gallery.com/graph/custom_legend.html De legenda zag er eerst zo uit: 
+
+![Schermafbeelding 2019-11-22 om 11 14 23](https://user-images.githubusercontent.com/45541885/69417657-651d8b80-0d19-11ea-9e24-1dfe5ecdcb08.png)
+
+en dit was de code:
+```
+var SVG = d3.select("#my_dataviz3")
+
+var keys = ["Mister A", "Brigitte", "Eleonore", "Another friend", "Batman"]
+
+var color = d3.scaleOrdinal()
+  .domain(keys)
+  .range(d3.schemeSet1);
+
+var size = 20
+SVG.selectAll("mydots")
+  .data(keys)
+  .enter()
+  .append("rect")
+    .attr("x", 100)
+    .attr("y", function(d,i){ return 100 + i*(size+5)}) 
+    .attr("width", size)
+    .attr("height", size)
+    .style("fill", function(d){ return color(d)})
+
+SVG.selectAll("mylabels")
+  .data(keys)
+  .enter()
+  .append("text")
+    .attr("x", 100 + size*1.2)
+    .attr("y", function(d,i){ return 100 + i*(size+5) + (size/2)}) 
+    .style("fill", function(d){ return color(d)})
+    .text(function(d){ return d})
+    .attr("text-anchor", "left")
+    .style("alignment-baseline", "middle")
+```
+Toen ik dit in mijn code had gezet had ik het omgezet naar mijn eigen code. Allereerst heb ik de dubbele quotes omgezet naar enkele en heb ik alle vars vervangen met const. De eerste regel kon al weg omdat ik dit al in mijn code heb staan onder g. vervolgens heb ik de array omgezet naar mijn continenten en heb ik de juiste kleur code toegevoegd. Ik heb de juiste waardes gegeven zodat het goed op zijn plek stond, nu ziet het er bij mij zo uit:
+
+![Schermafbeelding 2019-11-22 om 12 17 46](https://user-images.githubusercontent.com/45541885/69421750-1d4f3200-0d22-11ea-9d73-3269cefc3231.png)
+
+Ik laat nu mijn eigen code zien en leg even stap voor stap uit wat er gebeurd. Ik maak ik een array met de continenten. Dit komt later van pas om tekst en kleur toe te voegen. De size word ook meerdere malen gebruikt om de vierkanten een waarde te geven. Dit kon ik weglaten maar dan moest ik over 20 invullen. Dit is dan toch wat makkelijker. De array heb ik wel op volgorde moeten zetten van wat d3 denkt wat eerst komt. Ik had in plaats van de categorieën het even ingesteld op continenten en dit was de volgorde die eruit kwam.
+```
+const keys = ['Amerika', 'Azië', 'Afrika', 'Oceanië', 'Eurazië'];
+const size = 20;
+```
+
+Omdat ik met namen van continenten werk heb ik dus scaleOrdinal nodig. Deze gebruik je voor bijvoorbeeld namen. Vervolgens is de domain dus de array met continenten en de range is dezelfde kleuren set die ik eerder heb gebruikt, color verwijst ook naar deze kleurenset. Op deze manier worden de kleuren en de continenten aan elkaar gelinkt. 
+```
+const colorScale = d3.scaleOrdinal()
+  .domain(keys)
+  .range(color);
+```
+
+Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog niet aangemaakt zijn heb ik ze voor mijn eigen duidelijkheid de naam legendrectangles gegeven zodat ik weet wat er gebeurd. Vervolgens pakt hij de data waar hij mee gaat werken en in dit geval is dat de array met alle continenten. Voor elke array item maakt het nu een <rect> aan. Vervolgens stel ik de x en y as waardes in. De y waarde ziet er een beetje ingewikkeld uit maar wat hier gebeurd is dat de eerste <rect> op y waarde 270 begint. Om de volgende waarde eronder te zetten meet hij de size van het vierkant erboven en doet hij plus 5 zodat er afstand tussen zit. Als dit is gebeurd is i in het eerste geval 25 en veranderd d naar 295 en zo loopt het door alle <rect> heen tot er niks meer is om te loopen. in de laatste twee .attr stel ik de hoogte en de breedte voor de vierkanten in. Ik wilde de dat teksten in het gekleurde vierkant kwamen dus heb ik als width 100 ingesteld zodat ik later tegen de teksten 50 als width mee kan geven. Zo staan ze precies in het midden. En als laatste geef ik de kleuren mee uit de kleurenset die ik al eerder heb gebruikt. 
+```
+//legenda vierkanten plaatsen en grootte aangeven
+ g.selectAll('legendrectangles')
+  .data(keys)
+  .enter().append('rect')
+    .attr('x', 0)
+    // 270 is waar de eerste vierkant staat. 25 is de afstand (size(20)+5=25)
+    .attr('y', function(d,i){ return 270 + i*(size+5)}) 
+    .attr('width', 100)
+    .attr('height', size)
+    .style("fill", d => color(d));
+```
+
+Ongeveer dezelfde code gebruik ik ook voor de teksten. Het verschil met deze code en de code hierboven is dat het een text aan maakt in plaats van een rect. De x waarde van de tekst staat hier op 50 zodat het in het midden komt te staan van de rect's. Bij de y as heb ik hier de waarde 285 meegeven. Dit was een goede waarde om de teksten in het midden te zetten van de y as. Als styling heb ik een witte kleur toegepast en heb ik de font size mee gegeven zodat ik dat niet in css hoef te doen. 
+
+```
+// Voegt voor elke vierkant een naam toe (de continenten)
+g.selectAll('mylabels')
+ .data(keys)
+ .enter().append('text')
+ .attr('x', 50)
+ // 275 is waar de eerste vierkant staat. 25 is de afstand (size(20)+5=25)
+ .attr('y', function(d,i){ return 285 + i*(size+5)})
+ //zorgt ervoor dat de kleuren van de tekst overeen komen met de kleuren van het vierkant
+ .style('fill', 'white')
+ .text(d => d)
+ .style('font-size', '1.5em')
+```
