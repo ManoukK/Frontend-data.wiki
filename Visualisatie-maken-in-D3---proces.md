@@ -332,3 +332,6 @@ Toen ik mijn oude code terug had zag ik dat het soort van wel is gelukt! Doordat
 ![Schermafbeelding 2019-11-22 om 10 36 44](https://user-images.githubusercontent.com/45541885/69415062-3650e680-0d14-11ea-8d1a-1c298f83ff63.png)
 
 D3 heeft nu voor elke kleur een nieuwe <rect> aangemaakt en vanuit hier wil ik een grouped bar chart maken in plaats van een stacked. Dit moet ik nog even uitvogelen maar het lijkt mij niet heel moeilijk. 
+
+## Legenda toevoegen
+Nu ik de kleuren had wilde ik een legenda toevoegen. Dit heb ik via deze site gedaan: 
