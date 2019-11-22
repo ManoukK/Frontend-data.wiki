@@ -50,3 +50,26 @@
 
 #### Wat ging moeilijk?
 - Het was eerst even puzzelen om de query erin te zetten. Ik vind dat nog steeds lastig hoe dat moet. Deze logica moet nog even binnen dringen maar stukje bij beetje begin ik het te begrijpen. 
+
+## donderdag 21/11/19
+#### Wat waren mijn stappen vandaag?
+- Vandaag is het mij gelukt om een stacked bar chart te maken. Dit werkte door kleuren aan de continenten binnen de categorieën toe te voegen. Ik keek een filmpje van Curran alleen die was helaas best out dated. https://www.youtube.com/watch?v=6Xynj_pBybc Eerst legde hij wat over kleurgebruik uit en die code was zo oud dat ie het niet meer deed. Dit kan je teruglezen in mijn d3 proces. Dankzij Laurens is het gelukt kleuren toe te voegen. 
+- Na de kleuren wilde ik een stacked bar chart maken, ook aan de hand van dit filmpje en dat lukte ook niet. Toen ik al mijn code had verwijderd zag ik dat het al een stacked bar chart was doordat ik kleuren gebruik. 
+- Ik heb mijn wiki ge-update van afgelopen dagen. 
+- Alvast een klein beetje gekeken hoe je een legenda kan maken. 
+
+#### Wat ging goed?
+- Ik heb nu kleuren in mijn grafiek en het word hierdoor gelijk een stacked bar chart.
+- Volgens mij is een legenda wel makkelijk toe te voegen
+
+#### Wat ging moeilijk?
+- Veel tijd verspilt door het filmpje te kijken waarin niks werkte. 
+
+## vrijdag 21/11/19
+#### Wat waren mijn stappen vandaag?
+- Ik heb nu een legenda toegevoegd aan de hand van dit voorbeeld https://www.d3-graph-gallery.com/graph/custom_legend.html Het was goed te doen. Ik heb het een beetje naar mijn eigen ontworpen en dat was best makkelijk en leuk!
+- Ik heb de hele dag aan mijn d3 wiki gezeten. Ik kreeg van Danny feedback dat het nog wat uitgebreider mag met meer foto's en meer gedetailleerde uitleg. Dus dit heb ik toegevoegd. Ik wil voor 
+
+#### Wat ging goed?
+
+#### Wat ging moeilijk?
