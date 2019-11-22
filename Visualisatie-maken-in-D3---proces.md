@@ -265,3 +265,70 @@ function barChart(results)
 
 Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to have. Maar wat hier gebeurd is het volgende: Eerst maak ik een const van mijn query en mijn endpoint. Daarna maak ik een function aan met daarin de url(endpoint) en query(mijn query). In die function fetch ik de query en word dit omgezet naar json. Dan geef ik "short-cuts" mee en die return ik door .map te gebruiken en door te gaan met de nieuwe array. Dit stukje, de derde .then, maakt de code semi algemeen. Als je dit in een nieuwe code zou zetten zou het functioneler zijn alleen bij mij crashde de code dus word dit voor mij een nice to have. Vervolgens roep ik de function aan en zeg ik dat het in de volgende function moet komen te staan.
 
+## Kleuren toevoegen aan de bar chart
+Ik wilde kleuren van de continenten toevoegen binnen de categorieën. Ik volgde het filmpje van Curran: https://www.youtube.com/watch?v=6Xynj_pBybc Alleen deze is best outdated. Hij begon met het toevoegen van kleuren, wat mij al niet lukte. dir was de code die ik gebruikte en dus niet werkte. 
+
+```
+const colorColumn = results => results.continent;
+const colorScale = d3.scale.category10();
+colorScale.domain(data.map(function (d){ return d[colorColumn]; }));
+
+(onder de rectangles)
+.attr("fill", function (d){ return colorScale(d[colorColumn]); });
+```
+In slack vroeg ik of mensen hier (al) mee bezig waren en Laurens had hiervoor al soort gelijke code geschreven. Toen ik zijn code gebruikte werkte het! Curran gebruikte in zijn voorbeeld .attr voor een fill terwijl dat in de nieuwe d3 onder style valt. Ook de kleuren thema die hij koos is van naam veranderd waardoor het niet werkte. 
+
+```
+const colorConinent = results => results.continent;
+  
+//code van Laurens uit zijn vizhub wereldkaart: 
+//https://vizhub.com/Razpudding/b42c2072180348658542212b91614b82
+function colorPalette() {
+  return d3.scaleOrdinal(d3.schemeSet1)
+};
+
+const color = colorPalette();
+
+(onder de code die rectangles maakt)
+.style('fill', d => color(colorConinent(d)));
+```
+
+Dit was de code van Laurens die ik naar mijn eigen hand heb omgezet. Zo heb ik een andere kleur palette gekozen en de namen natuurlijk anders genoemd. Met deze code besefte ik dat de code van Curran niet meer up to date is. 
+
+## Stacked bar chart maken 
+Om een stacked bar chart te maken heb ik het filmpje van Curran verder gekeken: https://www.youtube.com/watch?v=6Xynj_pBybc Ik vond het heel moeilijk om dit te volgen en te begrijpen! Hij ging best snel en als ik zijn code online bekeek wist ik niet zo goed wat het deed. Ik typte wel gewoon mee om te kijken of het ging werken. Uiteindelijk werkte het helemaal niet, ook niet na het trouble shooten dus ik had alles weggehaald.
+
+```
+console.log(stack);
+const stacked = stack(d);
+
+//ticks maken met dezelfde en juiste tussensprongen en waardes
+const yScale = scaleLinear()
+  .domain([0, max(stacked, testkleurstack = d => d.y0 + d.y)])
+  .range([innerHeight, 0]);
+
+//per land een bar maken
+const xScale = scaleBand()
+  .domain(stacked.map(xValue))
+  .range([0, innerWidth])
+  .padding(0.2);
+
+g.selectAll('rect').data(stacked)
+  .enter().append('rect')
+    .attr('x', d => xScale(xValue(d)))
+    .attr('width', d => xScale.bandwidth())
+    //deze onderste twee regels code van: 
+    //https://codepen.io/bclinkinbeard/pen/aqOLNq?editors=1010 
+    //Dit 'invert' de bars omdat 0 eigenlijk boven is. 
+    .attr('y', d => yScale(yValue(d)))
+    .attr('height', d => innerHeight - yScale(yValue(d)))
+    .style('fill', d => kleur(kleurConinent(d)))
+};
+```
+Toen ik mijn oude code terug had zag ik dat het soort van wel is gelukt! Doordat ik kleuren aan mijn code had toegevoegd is mijn bar chart stacked geworden. En dat is eigenlijk heel logisch omdat d3 nu onderscheid maakt tussen verschillende continenten binnen de categorieeën. 
+
+![Schermafbeelding 2019-11-22 om 10 34 52](https://user-images.githubusercontent.com/45541885/69414827-c5113380-0d13-11ea-8348-5d11ea4b132f.png) 
+
+![Schermafbeelding 2019-11-22 om 10 36 44](https://user-images.githubusercontent.com/45541885/69415062-3650e680-0d14-11ea-8d1a-1c298f83ff63.png)
+
+D3 heeft nu voor elke kleur een nieuwe <rect> aangemaakt en vanuit hier wil ik een grouped bar chart maken in plaats van een stacked. Dit moet ik nog even uitvogelen maar het lijkt mij niet heel moeilijk. 
