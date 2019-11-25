@@ -75,3 +75,20 @@
 
 #### Wat ging moeilijk?
 - Ik kwam er achter dat ik in mijn documentatie een paar stappen terug moest om screenshots te kunnen maken. Dit was wel even vervelend maar uiteindelijk heb ik de tutorial weer gevolgd en gemaakt om de resultaten te krijgen. 
+
+## dag 25/11/19
+#### Wat waren mijn stappen vandaag?
+- Ik heb vandaag eigenlijk alleen maar uitgezocht hoe ik mijn update pattern kan schrijven. Dit heb ik gedaan door het uit te schrijven en de volgende codes door te lezen: 
+- http://bl.ocks.org/WilliamQLiu/76ae20060e19bf42d774
+- https://beta.vizhub.com/Razpudding/c635efa650a3433f830c7fb656d9c138?edit=files&file=index.js
+- https://stackoverflow.com/questions/12054403/trouble-adding-label-when-appending-checkboxs-with-d3
+- http://bl.ocks.org/williaster/10ef968ccfdc71c30ef8
+- https://www.d3indepth.com/selections/
+- https://bl.ocks.org/johnnygizmo/3d593d3bf631e102a2dbee64f62d9de4
+Ik vond het heel lastig om dit samen te stellen. Dus uiteindelijk heb ik het aan Laurens gevraagd en met hem heb ik de code geschreven die ik nu heb. 
+
+#### Wat ging goed?
+- Nu heb ik een basis update pattern en het werkt nu in de console. 
+
+#### Wat ging moeilijk?
+- Het lukte maar niet om code te vinden die ik kon gebruiken. Dat heeft mij heel veel tijd gekost. Ik heb wel sommige losse stukjes kunnen pakken, het meeste van Laurens
