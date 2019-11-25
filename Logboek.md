@@ -85,7 +85,7 @@
 - http://bl.ocks.org/williaster/10ef968ccfdc71c30ef8
 - https://www.d3indepth.com/selections/
 - https://bl.ocks.org/johnnygizmo/3d593d3bf631e102a2dbee64f62d9de4
-Ik vond het heel lastig om dit samen te stellen. Dus uiteindelijk heb ik het aan Laurens gevraagd en met hem heb ik de code geschreven die ik nu heb. 
+- Ik vond het heel lastig om dit samen te stellen. Dus uiteindelijk heb ik het aan Laurens gevraagd en met hem heb ik de code geschreven die ik nu heb. 
 
 #### Wat ging goed?
 - Nu heb ik een basis update pattern en het werkt nu in de console. 
