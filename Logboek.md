@@ -71,5 +71,7 @@
 - Ik heb de hele dag aan mijn d3 wiki gezeten. Ik kreeg van Danny feedback dat het nog wat uitgebreider mag met meer foto's en meer gedetailleerde uitleg. Dus dit heb ik toegevoegd. Ik wil voor 
 
 #### Wat ging goed?
+- Mijn documentatie ging wel goed. Ik kon vandaag lekker doortypen!
 
 #### Wat ging moeilijk?
+- Ik kwam er achter dat ik in mijn documentatie een paar stappen terug moest om screenshots te kunnen maken. Dit was wel even vervelend maar uiteindelijk heb ik de tutorial weer gevolgd en gemaakt om de resultaten te krijgen. 
