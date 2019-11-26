@@ -294,7 +294,8 @@ Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to 
 
 ![Schermafbeelding 2019-11-22 om 15 31 16](https://user-images.githubusercontent.com/45541885/69434157-5b0d8400-0d3d-11ea-9419-8b11c15fea7d.png)
 
-Nu ik de basis heb zag ik dat mijn teksten over elkaar heen vallen als ik de categorie op de x as plaats. Dit wilde ik mooier maken door de teksten schuin te zetten zodat ze te lezen zijn. Ik wilde niet dat ze helemaal verticaal stonden. Aan de hand van dit voorbeeld was het me gelukt: https://bl.ocks.org/mbostock/4403522 zij hadden gebruik gemaakt van deze code
+Nu ik de basis heb zag ik dat mijn teksten over elkaar heen vallen als ik de categorie op de x as plaats. Dit wilde ik mooier maken door de teksten schuin te zetten zodat ze te lezen zijn. Ik wilde niet dat ze helemaal verticaal stonden. Aan de hand van dit voorbeeld was het me gelukt: https://bl.ocks.org/mbostock/4403522 zij hadden gebruik gemaakt van deze code:
+##### Dit is niet mijn code
 ```javascript
 svg.append("g")
     .attr("class", "x axis")
@@ -308,6 +309,7 @@ svg.append("g")
     .style("text-anchor", "start");
 ```
 en aan de hand daarvan heb ik mijn eigen code geschreven die er zo uit ziet. Ik heb gebruik gemaakt van call omdat ik met de axisBottom wilde werken en eerder in mijn code heb ik dit stukje ook zo aangeroepen dus dit leek mij het beste. Vervolgens selecteer ik alle teksten met een id tick. Ik stel de y as beter in zodat het beter leesbaar is en met transform rotate ik 35 graden zoals ook in het voorbeeld hierboven. Ik moest daarna ook nog de text-anchor instellen, als ik dat niet deed vielen de teksten niet meer op hun plaats. Nu ziet mijn x as er zo uit met deze code.
+
 ```javascript
   //de teksten onder aan rotaten 
   g.call(axisBottom(xScale))
