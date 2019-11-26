@@ -3,6 +3,7 @@ Als eerste wilde ik een basis bar chart maken in D3. Dat heb ik met behulp van d
 
 ![Schermafbeelding 2019-11-22 om 14 01 31](https://user-images.githubusercontent.com/45541885/69430245-6b216580-0d35-11ea-8f9b-a6eb6b7c2a39.png)
 
+Dit is de code die erbij hoort. Ik heb het even in losse blokjes op gedeeld en schrijf erbij wat het doet. 
 ```javascript
 //Basis code van https://www.youtube.com/watch?v=NlBt-7PuaLk&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=7
 //Ik heb meegeschreven en uiteindelijk met hulp van andere code de assen omgedraait
@@ -17,42 +18,66 @@ scaleBand,
 axisLeft,
 axisBottom,
 } from 'd3';
+```
+Dit is een lijstje met alle dingen die je gebruikt in je code, die je dus wilt importeren van d3. Door dat hierin te zetten weet d3 wat jij nodig hebt en import hij dit voor jou. 
 
+```javascript
 const svg = select('svg');
 const width = +svg.attr('width');
 const height = +svg.attr('height');
+```
+Hier stel ik de hoogte en de breedte vast voor de svg. In html heb ik aan de width en height waardes mee gegeven alleen javascript ziet dat nog als strings. Door de + te gebruiken zet je zo de strings om naar nummers zodat javascript nu de juiste hoogte en breedte mee kan geven. 
 
+```javascript
 const render = data => {
 const xValue = d => d.population;
 const yValue = d => d.country;
 const margin = {top: 100, right: 100, bottom: 150, left: 100};
 const innerWidth = width - margin.left - margin.right;
 const innerHeight = height - margin.top - margin.bottom;
+```
+Dit is de function waarin gewerkt word. Hierin word de y en x waardes meegegeven. De margin word ook meegegeven, dit zijn de randen van de svg. Vervolgens word ook de binnenste hoogtes en breedtes aangepast. Dit zorgt ervoor dat de grafiek op zijn plek blijft staan, mooi in het midden van de svg. 
 
+```javascript
 const xScale = scaleLinear()
 .domain([0, max(data, xValue)])
 .range([0, innerWidth]);
+```
+Hier word de domain en range voor de x-as ingesteld. Voor de x-as moet je scaleLinear meegeven. Zoals de naam het al zegt is dit voor lineaire assen. Wil je de asses "flippen" dan moet de y-as bij scaleLinear. De domain gaat van 0 tot de maximale value uit de xValue. Vervolgens schrijf je de range. Deze begint op 0, 0 kan je ook vervangen voor iets anders, het is de waarde waar jouw grafiek op moet beginnen. De innerWidth is de lengte tot hoelang de code in pixels door moet lopen. Dit kan je zelf ook instellen door een andere waarde mee te geven. 
 
-//ticks maken met dezelfde tussensprongen
+```javascript
+//spacing maken met dezelfde tussensprongen
 const yScale = scaleBand()
 .domain(data.map(yValue))
 .range([0, innerHeight])
 .padding(0.1);
+```
+Vervolgens gebeurd hier hetzelfde als bij de x-as. Het verschil is dat er nu een scaleBand word gebruikt. scaleBand zorgt ervoor ervoor dat er banden komen in de grafiek. De banden zijn de bars, het zijn eigenlijk een soort BANDsporen. Vervolgens stel ik de domain met de yValue. Daar loopt javascript doorheen en krijgt een nieuwe array terug met waardes in dit geval landen. Voor elk land maakt javascript dus een nieuwe band/bar aan en is de range 0 tot de inner hoogte van de svg. De padding zorgt ervoor dat de bars niet tegen elkaar aanstaan. 
 
+```javascript
 const g = svg.append('g')
 .attr('transform', translate(${margin.left},${margin.top}));
+```
+Dit stukje code zorgt ervoor dat de linker en top margin voor de svg worden ingesteld. De door transform, transformeert de svg naar de margin left en top die we eerder in de code hebben vastgesteld.  
 
+```javascript
 g.append('g').call(axisLeft(yScale));
 g.append('g').call(axisBottom(xScale))
 .attr('transform', translate(${0},${innerHeight}));
+```
+Hier worden de assen geroepen en zeg je tegen d3 dat het links en onder moet staan. Op deze manier komen de labels naast de assen links en beneden te staan. Het probleem bij de axisBottom is dat het niet automatisch herkend dat je het onder in je grafiek wilt hebben. Hier heb je die laatste regel code voor nodig. Hier zeg je dat de as op 0 moet staan van de inner hoogte. Dit zorgt ervoor dat je as onder komt te staan. 
 
+```javascript
 g.selectAll('rect').data(data)
 .enter().append('rect')
 	.attr('y', d => yScale(yValue(d)))
 	.attr('width', d => xScale(xValue(d)))
 	.attr('height', yScale.bandwidth());
 };
+```
+Binnen de groep (de groep is g) worden nu alle rectangles geselecteerd. Op dit moment zijn er nog geen rect's binnen de svg maar die worden dankzij enter en append aangemaakt. De data die gebruikt word is data. Vervolgens geef je aan dat de y-as de waarde uit de yValue moet gebruiken. D word hier returnt en gebruikt als y-as. Met de width doe je hetzelfde en dan moet je voor de height ook nog instellen dat javascript de bandwidth moet gebruiken. 
 
+```javascript
 csv('data.csv').then(data => {
 data.forEach(d => {
 d.population = +d.population;
@@ -60,6 +85,8 @@ d.population = +d.population;
 render(data);
 });
 ```
+In dit stukje code laad je de csv in en loop je er door heen om van de populatie getallen nummers te maken. Dan roep je de render function aan en geef je de data die je uit de csv krijgt erin. 
+
 Wat ik lelijk vond aan deze code was dat je aan de linker kant alle landen had en aan de onderkant alle nummers. Ik had liever dat dit anders om was. Dat is mij gelukt door de code om te draaien (y en x assen omdraaien). Ik heb even in een foto gezet welke code ik heb aangepast en wat ik aan heb gepast. Zo kan je het makkelijker vergelijken. 
 
 ##### Oude, eerste code
