@@ -115,6 +115,8 @@ Het label van de x as heb ik met deze code geschreven:
     .attr('fill', 'black')
   .text('Categoriën')
 ```
+Door append te gebruiken heb ik een tekst "veld" aangemaakt. De positie daarvan heb ik aangegeven met de y en de x as. y had ik zelf bepaald door te testen wat ik mooi vond. En x staat in het midden doordat ik innerwidth door 2 deel en die waarde is dus het midden. Daarna heb ik het een zwarte kleur gegeven door de fill aan te passen. De fill komt van svg. Daar heeft alles een fill en een stroke. Hier word er gebruik gemaakt van .attr maar je kan ook .style gebruiken. Dit is ook netter. Als laatst zet ik er nog in wat ik in de text wilt hebben. 
+
 En het label van de y as op deze manier. Ik wilde de y as 90 graden laten draaien zodat het er beter bij past. Dat is mij gelukt met de transform en dan de tekst te rotaten met 90 graden. 
 ```javascript
 .append('text')
@@ -124,6 +126,7 @@ En het label van de y as op deze manier. Ik wilde de y as 90 graden laten draaie
   .text('Aantal objecten')
   .attr('transform', `rotate(-90)`);
 ```
+deze code komt erg overeen met de code hierboven alleen werk ik nu met de min omdat de 0 punt de y-as lijn is. En ik wil het aan de linkerkant hebben waardoor ik in de min moet werken. Wat anders is hier, is de laatste regel code waarin ik de text roteer. Door transform te gebruiken weet d3 dat het iets moet transformeren. Door rotate weet d3 dat het iets moet roteren. De waarde daarbinnen kan je zelf bepalen. Ik heb gekozen voor -90 zodat je de tekst van onder naar boven leest. 
 
 Dit is hoe mijn code aan het einde van de dag er in het geheel eruit ziet: 
 ```javascript
