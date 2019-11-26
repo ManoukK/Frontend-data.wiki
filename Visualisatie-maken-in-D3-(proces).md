@@ -443,3 +443,6 @@ g.selectAll('mylabels')
  .text(d => d)
  .style('font-size', '1.5em')
 ```
+
+## filter maken
+Uiteindelijk wil ik dat je kan filteren op continent. 
