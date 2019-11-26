@@ -76,7 +76,7 @@
 #### Wat ging moeilijk?
 - Ik kwam er achter dat ik in mijn documentatie een paar stappen terug moest om screenshots te kunnen maken. Dit was wel even vervelend maar uiteindelijk heb ik de tutorial weer gevolgd en gemaakt om de resultaten te krijgen. 
 
-## dag 25/11/19
+## Maandag 25/11/19
 #### Wat waren mijn stappen vandaag?
 - Ik heb vandaag eigenlijk alleen maar uitgezocht hoe ik mijn update pattern kan schrijven. Dit heb ik gedaan door het uit te schrijven en de volgende codes door te lezen: 
 - http://bl.ocks.org/WilliamQLiu/76ae20060e19bf42d774
