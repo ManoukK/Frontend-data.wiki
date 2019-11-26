@@ -295,7 +295,8 @@ Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to 
 ![Schermafbeelding 2019-11-22 om 15 31 16](https://user-images.githubusercontent.com/45541885/69434157-5b0d8400-0d3d-11ea-9419-8b11c15fea7d.png)
 
 Nu ik de basis heb zag ik dat mijn teksten over elkaar heen vallen als ik de categorie op de x as plaats. Dit wilde ik mooier maken door de teksten schuin te zetten zodat ze te lezen zijn. Ik wilde niet dat ze helemaal verticaal stonden. Aan de hand van dit voorbeeld was het me gelukt: https://bl.ocks.org/mbostock/4403522 zij hadden gebruik gemaakt van deze code:
-##### Dit is niet mijn code
+
+#### Dit is niet mijn code maar een voorbeeld code
 ```javascript
 svg.append("g")
     .attr("class", "x axis")
@@ -323,8 +324,9 @@ en aan de hand daarvan heb ik mijn eigen code geschreven die er zo uit ziet. Ik 
 ![Schermafbeelding 2019-11-22 om 15 30 48](https://user-images.githubusercontent.com/45541885/69434199-6fea1780-0d3d-11ea-82d2-8bdd912410b2.png)
 
 ## Kleuren toevoegen aan de bar chart
-Ik wilde kleuren van de continenten toevoegen binnen de categorieën. Ik volgde het filmpje van Curran: https://www.youtube.com/watch?v=6Xynj_pBybc Alleen deze is best outdated. Hij begon met het toevoegen van kleuren, wat mij al niet lukte. dir was de code die ik gebruikte en dus niet werkte. 
+Ik wilde kleuren van de continenten toevoegen binnen de categorieën. Ik volgde het filmpje van Curran: https://www.youtube.com/watch?v=6Xynj_pBybc Alleen deze is best outdated. Hij begon met het toevoegen van kleuren, wat mij al niet lukte. Dit was de code die ik gebruikte en dus niet werkte. 
 
+#### Deze code werkte niet
 ```javascript
 const colorColumn = results => results.continent;
 const colorScale = d3.scale.category10();
@@ -335,24 +337,30 @@ colorScale.domain(data.map(function (d){ return d[colorColumn]; }));
 ```
 In slack vroeg ik of mensen hier (al) mee bezig waren en Laurens had hiervoor al soort gelijke code geschreven. Toen ik zijn code gebruikte werkte het! Curran gebruikte in zijn voorbeeld .attr voor een fill terwijl dat in de nieuwe d3 onder style valt. Ook de kleuren thema die hij koos is van naam veranderd waardoor het niet werkte. 
 
+Dit was de code van Laurens (https://vizhub.com/Razpudding/b42c2072180348658542212b91614b82) die ik naar mijn eigen hand heb omgezet. Zo heb ik een andere kleur palette gekozen en de namen natuurlijk anders genoemd. Met deze code besefte ik dat de code van Curran niet meer up to date is. Ik leg gelijk uit wat het doet. 
 ```javascript
 const colorConinent = results => results.continent;
-  
-//code van Laurens uit zijn vizhub wereldkaart: 
-//https://vizhub.com/Razpudding/b42c2072180348658542212b91614b82
+```
+Eerst maak ik een const met alle verschillende continenten. Later wil ik dus dat elk continent een andere kleur krijgt. 
+
+```javascript
 function colorPalette() {
   return d3.scaleOrdinal(d3.schemeSet1)
 };
 
 const color = colorPalette();
+```
+Vervolgens word er een function aangemaakt die de kleuren van een kleurenset terug geeft. Deze kleurenset heeft Curran gemaakt om makkelijk en snel goede kleuren te gebruiken. Het is een palette van 10 verschillende kleuren en in mijn geval worden er nu de eerste 5 kleuren gebruikt. Vervolgens maar ik een variable, color aan die deze function aanroept. 
 
+```javascript
 (onder de code die rectangles maakt)
 .style('fill', d => color(colorConinent(d)));
 ```
-
-Dit was de code van Laurens die ik naar mijn eigen hand heb omgezet. Zo heb ik een andere kleur palette gekozen en de namen natuurlijk anders genoemd. Met deze code besefte ik dat de code van Curran niet meer up to date is. 
+Onder de code van de rectangles geef ik met style de kleuren mee. Elke unieke d (value binnen een item in de array) krijgt een nieuwe code. 
 
 ![Schermafbeelding 2019-11-22 om 15 15 22](https://user-images.githubusercontent.com/45541885/69432959-ffda9200-0d3a-11ea-9804-012add2e5c83.png)
+
+# hier verder met code uitleggen
 
 ## Stacked bar chart maken 
 Om een stacked bar chart te maken heb ik het filmpje van Curran verder gekeken: https://www.youtube.com/watch?v=6Xynj_pBybc Ik vond het heel moeilijk om dit te volgen en te begrijpen! Hij ging best snel en als ik zijn code online bekeek wist ik niet zo goed wat het deed. Ik typte wel gewoon mee om te kijken of het ging werken. Uiteindelijk werkte het helemaal niet, ook niet na het trouble shooten dus ik had alles weggehaald.
@@ -447,6 +455,7 @@ const colorScale = d3.scaleOrdinal()
 ```
 
 Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog niet aangemaakt zijn heb ik ze voor mijn eigen duidelijkheid de naam legendrectangles gegeven zodat ik weet wat er gebeurd. Vervolgens pakt hij de data waar hij mee gaat werken en in dit geval is dat de array met alle continenten. Voor elke array item maakt het nu een <rect> aan. Vervolgens stel ik de x en y as waardes in. De y waarde ziet er een beetje ingewikkeld uit maar wat hier gebeurd is dat de eerste <rect> op y waarde 270 begint. Om de volgende waarde eronder te zetten meet hij de size van het vierkant erboven en doet hij plus 5 zodat er afstand tussen zit. Als dit is gebeurd is i in het eerste geval 25 en veranderd d naar 295 en zo loopt het door alle <rect> heen tot er niks meer is om te loopen. in de laatste twee .attr stel ik de hoogte en de breedte voor de vierkanten in. Ik wilde de dat teksten in het gekleurde vierkant kwamen dus heb ik als width 100 ingesteld zodat ik later tegen de teksten 50 als width mee kan geven. Zo staan ze precies in het midden. En als laatste geef ik de kleuren mee uit de kleurenset die ik al eerder heb gebruikt. 
+
 ```javascript
 //legenda vierkanten plaatsen en grootte aangeven
  g.selectAll('legendrectangles')
