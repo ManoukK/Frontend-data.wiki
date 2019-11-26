@@ -3,7 +3,7 @@ Als eerste wilde ik een basis bar chart maken in D3. Dat heb ik met behulp van d
 
 ![Schermafbeelding 2019-11-22 om 14 01 31](https://user-images.githubusercontent.com/45541885/69430245-6b216580-0d35-11ea-8f9b-a6eb6b7c2a39.png)
 
-```
+```javascript
 //Basis code van https://www.youtube.com/watch?v=NlBt-7PuaLk&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=7
 //Ik heb meegeschreven en uiteindelijk met hulp van andere code de assen omgedraait
 
@@ -79,7 +79,7 @@ Hier heb ik tekst onder de assen toegevoegd.
 ![Schermafbeelding 2019-11-22 om 14 45 56](https://user-images.githubusercontent.com/45541885/69430868-d0c22180-0d36-11ea-82c3-436de7503e09.png)
 
 Het label van de x as heb ik met deze code geschreven:
-```
+```javascript
 .append('text') 
   //tekst onder de as plaatsen
   .attr('y', 35)
@@ -89,7 +89,7 @@ Het label van de x as heb ik met deze code geschreven:
   .text('Categoriën')
 ```
 En het label van de y as op deze manier. Ik wilde de y as 90 graden laten draaien zodat het er beter bij past. Dat is mij gelukt met de transform en dan de tekst te rotaten met 90 graden. 
-```
+```javascript
 .append('text')
    .attr('x', -120)
   .attr('y', -60)
@@ -99,7 +99,7 @@ En het label van de y as op deze manier. Ik wilde de y as 90 graden laten draaie
 ```
 
 Dit is hoe mijn code aan het einde van de dag er in het geheel eruit ziet: 
-```
+```javascript
 //Basis code van https://www.youtube.com/watch?v=NlBt-7PuaLk&list=PL9yYRbwpkykvOXrZumtZWbuaXWHvjD8gi&index=7
 //Ik heb meegeschreven en uiteindelijk met hulp van andere code de assen omgedraait
 
@@ -197,7 +197,7 @@ render(data);
 
 ## Query in javascript 
 Nu ik de basis heb wil ik mijn query in javascript krijgen. De vorige keer was het mij ook gelukt om een query erin te krijgen alleen ik kreeg als feedback dat het wat beter kon. Ik had even de code van Mohamad bekeken, hoe hij de query inlaad en ik heb een soort gelijke code geschreven. Die ziet er zo uit: 
-```
+```javascript
 const mijnQuery = `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 	PREFIX dc: <http://purl.org/dc/elements/1.1/>
 	PREFIX dct: <http://purl.org/dc/terms/>
@@ -254,7 +254,7 @@ runQuery(endpoint, mijnQuery)
 ```
 
 Nu kan ik deze query in deze function gebruiken
-```
+```javascript
 function barChart(results)
 ```
 
@@ -265,7 +265,7 @@ Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to 
 ![Schermafbeelding 2019-11-22 om 15 31 16](https://user-images.githubusercontent.com/45541885/69434157-5b0d8400-0d3d-11ea-9419-8b11c15fea7d.png)
 
 Nu ik de basis heb zag ik dat mijn teksten over elkaar heen vallen als ik de categorie op de x as plaats. Dit wilde ik mooier maken door de teksten schuin te zetten zodat ze te lezen zijn. Ik wilde niet dat ze helemaal verticaal stonden. Aan de hand van dit voorbeeld was het me gelukt: https://bl.ocks.org/mbostock/4403522 zij hadden gebruik gemaakt van deze code
-```
+```javascript
 svg.append("g")
     .attr("class", "x axis")
     .attr("transform", "translate(0," + height + ")")
@@ -278,7 +278,7 @@ svg.append("g")
     .style("text-anchor", "start");
 ```
 en aan de hand daarvan heb ik mijn eigen code geschreven die er zo uit ziet. Ik heb gebruik gemaakt van call omdat ik met de axisBottom wilde werken en eerder in mijn code heb ik dit stukje ook zo aangeroepen dus dit leek mij het beste. Vervolgens selecteer ik alle teksten met een id tick. Ik stel de y as beter in zodat het beter leesbaar is en met transform rotate ik 35 graden zoals ook in het voorbeeld hierboven. Ik moest daarna ook nog de text-anchor instellen, als ik dat niet deed vielen de teksten niet meer op hun plaats. Nu ziet mijn x as er zo uit met deze code.
-```
+```javascript
   //de teksten onder aan rotaten 
   g.call(axisBottom(xScale))
   .selectAll('.tick text')
@@ -293,7 +293,7 @@ en aan de hand daarvan heb ik mijn eigen code geschreven die er zo uit ziet. Ik 
 ## Kleuren toevoegen aan de bar chart
 Ik wilde kleuren van de continenten toevoegen binnen de categorieën. Ik volgde het filmpje van Curran: https://www.youtube.com/watch?v=6Xynj_pBybc Alleen deze is best outdated. Hij begon met het toevoegen van kleuren, wat mij al niet lukte. dir was de code die ik gebruikte en dus niet werkte. 
 
-```
+```javascript
 const colorColumn = results => results.continent;
 const colorScale = d3.scale.category10();
 colorScale.domain(data.map(function (d){ return d[colorColumn]; }));
@@ -303,7 +303,7 @@ colorScale.domain(data.map(function (d){ return d[colorColumn]; }));
 ```
 In slack vroeg ik of mensen hier (al) mee bezig waren en Laurens had hiervoor al soort gelijke code geschreven. Toen ik zijn code gebruikte werkte het! Curran gebruikte in zijn voorbeeld .attr voor een fill terwijl dat in de nieuwe d3 onder style valt. Ook de kleuren thema die hij koos is van naam veranderd waardoor het niet werkte. 
 
-```
+```javascript
 const colorConinent = results => results.continent;
   
 //code van Laurens uit zijn vizhub wereldkaart: 
@@ -325,7 +325,7 @@ Dit was de code van Laurens die ik naar mijn eigen hand heb omgezet. Zo heb ik e
 ## Stacked bar chart maken 
 Om een stacked bar chart te maken heb ik het filmpje van Curran verder gekeken: https://www.youtube.com/watch?v=6Xynj_pBybc Ik vond het heel moeilijk om dit te volgen en te begrijpen! Hij ging best snel en als ik zijn code online bekeek wist ik niet zo goed wat het deed. Ik typte wel gewoon mee om te kijken of het ging werken. Uiteindelijk werkte het helemaal niet, ook niet na het trouble shooten dus ik had alles weggehaald.
 
-```
+```javascript
 console.log(stack);
 const stacked = stack(d);
 
@@ -366,7 +366,7 @@ Nu ik de kleuren had wilde ik een legenda toevoegen. Dit heb ik via deze site ge
 ![Schermafbeelding 2019-11-22 om 11 14 23](https://user-images.githubusercontent.com/45541885/69417657-651d8b80-0d19-11ea-9e24-1dfe5ecdcb08.png)
 
 en dit was de code:
-```
+```javascript
 var SVG = d3.select("#my_dataviz3")
 
 var keys = ["Mister A", "Brigitte", "Eleonore", "Another friend", "Batman"]
@@ -402,20 +402,20 @@ Toen ik dit in mijn code had gezet had ik het omgezet naar mijn eigen code. Alle
 ![Schermafbeelding 2019-11-22 om 12 17 46](https://user-images.githubusercontent.com/45541885/69421750-1d4f3200-0d22-11ea-9d73-3269cefc3231.png)
 
 Ik laat nu mijn eigen code zien en leg even stap voor stap uit wat er gebeurd. Ik maak ik een array met de continenten. Dit komt later van pas om tekst en kleur toe te voegen. De size word ook meerdere malen gebruikt om de vierkanten een waarde te geven. Dit kon ik weglaten maar dan moest ik over 20 invullen. Dit is dan toch wat makkelijker. De array heb ik wel op volgorde moeten zetten van wat d3 denkt wat eerst komt. Ik had in plaats van de categorieën het even ingesteld op continenten en dit was de volgorde die eruit kwam.
-```
+```javascript
 const keys = ['Amerika', 'Azië', 'Afrika', 'Oceanië', 'Eurazië'];
 const size = 20;
 ```
 
 Omdat ik met namen van continenten werk heb ik dus scaleOrdinal nodig. Deze gebruik je voor bijvoorbeeld namen. Vervolgens is de domain dus de array met continenten en de range is dezelfde kleuren set die ik eerder heb gebruikt, color verwijst ook naar deze kleurenset. Op deze manier worden de kleuren en de continenten aan elkaar gelinkt. 
-```
+```javascript
 const colorScale = d3.scaleOrdinal()
   .domain(keys)
   .range(color);
 ```
 
 Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog niet aangemaakt zijn heb ik ze voor mijn eigen duidelijkheid de naam legendrectangles gegeven zodat ik weet wat er gebeurd. Vervolgens pakt hij de data waar hij mee gaat werken en in dit geval is dat de array met alle continenten. Voor elke array item maakt het nu een <rect> aan. Vervolgens stel ik de x en y as waardes in. De y waarde ziet er een beetje ingewikkeld uit maar wat hier gebeurd is dat de eerste <rect> op y waarde 270 begint. Om de volgende waarde eronder te zetten meet hij de size van het vierkant erboven en doet hij plus 5 zodat er afstand tussen zit. Als dit is gebeurd is i in het eerste geval 25 en veranderd d naar 295 en zo loopt het door alle <rect> heen tot er niks meer is om te loopen. in de laatste twee .attr stel ik de hoogte en de breedte voor de vierkanten in. Ik wilde de dat teksten in het gekleurde vierkant kwamen dus heb ik als width 100 ingesteld zodat ik later tegen de teksten 50 als width mee kan geven. Zo staan ze precies in het midden. En als laatste geef ik de kleuren mee uit de kleurenset die ik al eerder heb gebruikt. 
-```
+```javascript
 //legenda vierkanten plaatsen en grootte aangeven
  g.selectAll('legendrectangles')
   .data(keys)
@@ -430,7 +430,7 @@ Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog n
 
 Ongeveer dezelfde code gebruik ik ook voor de teksten. Het verschil met deze code en de code hierboven is dat het een text aan maakt in plaats van een rect. De x waarde van de tekst staat hier op 50 zodat het in het midden komt te staan van de rect's. Bij de y as heb ik hier de waarde 285 meegeven. Dit was een goede waarde om de teksten in het midden te zetten van de y as. Als styling heb ik een witte kleur toegepast en heb ik de font size mee gegeven zodat ik dat niet in css hoef te doen. 
 
-```
+```javascript
 // Voegt voor elke vierkant een naam toe (de continenten)
 g.selectAll('mylabels')
  .data(keys)
