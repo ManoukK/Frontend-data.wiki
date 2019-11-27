@@ -38,40 +38,31 @@ Aan het begin van de function schrijf ik een if, else. Dit doe ik omdat ik wil w
 
 Als de if door zou gaan, zou het de results filter. Door de rij colorContinent in mijn array door te laten gaan die over een komt met de geselecteerde checkbox. De rest van de data zou dan "achter blijven".
 
-
-```javascript    
-     let newRects;
-     
-     newRects = g.selectAll('rect')
-     	.data(newData, function(d){return d;})
-      .attr('x', d => xScale(xValue(d)))
-      .attr('width', d => xScale.bandwidth())
-      .attr('y', d => yScale(yValue(d)))
-      .attr('height', d => innerHeight - yScale(yValue(d)))
-    
-     newRects.exit().remove();
-}
-```
-Hier definieer ik de newRects en daar onder vertel ik wat er in de newRects zitten. Ik selecteer alle rect's in de group van de svg en vervolgens zeg ik dat de newRects met de newData moet gaan werken. Deze data moet d returnen, d is een algemene benaming voor data. Vervolgens geef ik de y en x waardes mee en de width en de height. Dit moet omdat het anders niet de hoogte en de breedte aanpast en komen alle bars op elkaar te staan. Op het laatst haal ik nog de overbodige rect's weg door exit en remove te gebruiken.
-
-     
+## Poging 2
 ```javascript
 function updateFilter(){
      let newData = [];
      let newRects;
      const selectedContinent = this.value
-    
+```
+Aan het begin van de function definieer ik newRects, selectedContinent en newData met een lege array. Bij selectedContinent word er met this.value verwezen naar het aangeklikte checkbox. 
+
+```javascript
       if(document.querySelector('input').checked === true) {
         let newData = [];
         newData.push(results.filter(row => colorContinent(row) === selectedContinent))
+```
+Vervolgens maak ik een if else. De if kan hier alleen maar door gaan als de checkboxes 100% gechecked zijn met true. Dit doe ik door alle inputs te selecteren met document.querySelector. Als het true is gaat de code verder. Voor de zekerheid definieer ik ook hier weer newData met een lege array. Vervolgens zeg ik dat mijn resultaten uit de query die ik ophaal gefilterd moeten worden op de rij colorConinent. Deze rij moet gelijk staan aan de geselecteerde continent checkbox. Deze waardes moeten in de nieuwe (lege) array gepushed worden zodat de lege array nu vol staat met de gefilterde data. 
 
+```javascript
         //rechthoeken maken
         let bars = d3.selectAll('.bar')
           	.enter()
           	.data(newData)
+```
+Vervolgens maak ik nieuwe rect’s aan met een class .bar die werkt met de nieuwe data die ik hierboven gefilterd heb. Deze bars worden met enter aangemaakt zodra er nieuwe data in komt te staan.
 
-        console.log('bars', bars.enter())
-        
+```javascript        
         bars.enter().append('rect')
           .attr('class', `bar ${colorContinent}`)
           .attr('x', d => xScale(xValue(d)))
@@ -83,10 +74,14 @@ function updateFilter(){
           .attr('height', d => innerHeight - yScale(yValue(d)))
           //dit maakt het gestacked omdat ik nu kleuren aan de continenten geef binnen een categorie
           .style('fill', d => color(colorContinent(d)))
-        
+```
+Zodra de nieuwe data in de “bars” staan creëer ik rect’s. Nu worden de rect's pas echt aangemaakt met als class: bar. Deze code had ik gekopieerd van mijn code waar ik de standaard rect's aanmaak. Dit moet je erin hebben zodat de nieuwe 
+
+```javascript
       }else if(document.querySelectorAll('input').checked === false){
      	newData = results;
 	newRects.exit().remove();
      }
 }
+
 ```
