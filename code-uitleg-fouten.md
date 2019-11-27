@@ -38,6 +38,19 @@ Aan het begin van de function schrijf ik een if, else. Dit doe ik omdat ik wil w
 
 Als de if door zou gaan, zou het de results filter. Door de rij colorContinent in mijn array door te laten gaan die over een komt met de geselecteerde checkbox. De rest van de data zou dan "achter blijven".
 
+```
+g.selectAll('rect').data(newData)
+          .attr('class', `bar ${colorContinent}`)
+          .attr('x', d => xScale(xValue(d)))
+          .attr('width', d => xScale.bandwidth())
+          //deze onderste twee regels code van: 
+          //https://codepen.io/bclinkinbeard/pen/aqOLNq?editors=1010 
+          //Dit 'invert' de bars omdat 0 eigenlijk boven is. 
+          .attr('y', d => yScale(yValue(d)))
+          .attr('height', d => innerHeight - yScale(yValue(d)))
+          //dit maakt het gestacked omdat ik nu kleuren aan de continenten geef binnen een categorie
+          .style('fill', d => color(colorContinent(d)))
+```
 ## Poging 2
 ```javascript
 function updateFilter(){
