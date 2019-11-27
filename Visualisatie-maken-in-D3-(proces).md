@@ -252,11 +252,15 @@ const mijnQuery = `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
            ?continent skos:narrower* ?place .
     } GROUP BY ?continentLabel ?categoryLabel
     ORDER BY DESC(?choCount)`
+```
+Dit is mijn query die data uit de database haalt.
 
+```javascript
 const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-13/sparql"
+```
+Dit is de endpoint die ik gebruik. 
 
-console.log("hoi")
-
+```javascript
 //Deze code zo gekregen dankzij Mohamad
 //function is zo geschreven dat het herbruikbaar is. runQuery overschrijft de parameters
 function runQuery(url, query) {
@@ -277,18 +281,17 @@ function runQuery(url, query) {
         })
 };
 
+```
+In deze code gebeurd het volgende: ik maak een function aan met daarin de url(endpoint) en query(mijn query). In die function fetch ik de query en word dit omgezet naar json. Dan geef ik "short-cuts" mee en die return ik door .map te gebruiken en door te gaan met de nieuwe array. Dit stukje, de derde .then, maakt de code semi algemeen. Als je dit in een nieuwe code zou zetten zou het functioneler zijn alleen bij mij crashte de code dus word dit voor mij een nice to have.
+
+```javascript
+
 runQuery(endpoint, mijnQuery)
 	.then(results => {
 		barChart(results)
 	});
 ```
-
-Nu kan ik deze query in deze function gebruiken
-```javascript
-function barChart(results)
-```
-
-Wat ik nu zou willen is dat dit in een keer gebeurd. Dit is voor nu een nice to have. Maar wat hier gebeurd is het volgende: Eerst maak ik een const van mijn query en mijn endpoint. Daarna maak ik een function aan met daarin de url(endpoint) en query(mijn query). In die function fetch ik de query en word dit omgezet naar json. Dan geef ik "short-cuts" mee en die return ik door .map te gebruiken en door te gaan met de nieuwe array. Dit stukje, de derde .then, maakt de code semi algemeen. Als je dit in een nieuwe code zou zetten zou het functioneler zijn alleen bij mij crashde de code dus word dit voor mij een nice to have. Vervolgens roep ik de function aan en zeg ik dat het in de volgende function moet komen te staan.
+Nu kan ik deze query in deze function gebruiken door de function aan te roepen en het in een volgende function mee te geven. 
 
 ## Onderste labels draaien zodat het past
 
@@ -360,11 +363,9 @@ Onder de code van de rectangles geef ik met style de kleuren mee. Elke unieke d 
 
 ![Schermafbeelding 2019-11-22 om 15 15 22](https://user-images.githubusercontent.com/45541885/69432959-ffda9200-0d3a-11ea-9804-012add2e5c83.png)
 
-# hier verder met code uitleggen
-
 ## Stacked bar chart maken 
 Om een stacked bar chart te maken heb ik het filmpje van Curran verder gekeken: https://www.youtube.com/watch?v=6Xynj_pBybc Ik vond het heel moeilijk om dit te volgen en te begrijpen! Hij ging best snel en als ik zijn code online bekeek wist ik niet zo goed wat het deed. Ik typte wel gewoon mee om te kijken of het ging werken. Uiteindelijk werkte het helemaal niet, ook niet na het trouble shooten dus ik had alles weggehaald.
-
+#### Code hier is niet gelukt, uiteindelijk ook weer weggehaald
 ```javascript
 console.log(stack);
 const stacked = stack(d);
@@ -405,7 +406,7 @@ Nu ik de kleuren had wilde ik een legenda toevoegen. Dit heb ik via deze site ge
 
 ![Schermafbeelding 2019-11-22 om 11 14 23](https://user-images.githubusercontent.com/45541885/69417657-651d8b80-0d19-11ea-9e24-1dfe5ecdcb08.png)
 
-en dit was de code:
+#### voorbeeld code van een legenda die ik heb gebruikt
 ```javascript
 var SVG = d3.select("#my_dataviz3")
 
@@ -445,17 +446,12 @@ Ik laat nu mijn eigen code zien en leg even stap voor stap uit wat er gebeurd. I
 ```javascript
 const keys = ['Amerika', 'Azië', 'Afrika', 'Oceanië', 'Eurazië'];
 const size = 20;
-```
 
-Omdat ik met namen van continenten werk heb ik dus scaleOrdinal nodig. Deze gebruik je voor bijvoorbeeld namen. Vervolgens is de domain dus de array met continenten en de range is dezelfde kleuren set die ik eerder heb gebruikt, color verwijst ook naar deze kleurenset. Op deze manier worden de kleuren en de continenten aan elkaar gelinkt. 
-```javascript
 const colorScale = d3.scaleOrdinal()
   .domain(keys)
   .range(color);
 ```
-
-Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog niet aangemaakt zijn heb ik ze voor mijn eigen duidelijkheid de naam legendrectangles gegeven zodat ik weet wat er gebeurd. Vervolgens pakt hij de data waar hij mee gaat werken en in dit geval is dat de array met alle continenten. Voor elke array item maakt het nu een <rect> aan. Vervolgens stel ik de x en y as waardes in. De y waarde ziet er een beetje ingewikkeld uit maar wat hier gebeurd is dat de eerste <rect> op y waarde 270 begint. Om de volgende waarde eronder te zetten meet hij de size van het vierkant erboven en doet hij plus 5 zodat er afstand tussen zit. Als dit is gebeurd is i in het eerste geval 25 en veranderd d naar 295 en zo loopt het door alle <rect> heen tot er niks meer is om te loopen. in de laatste twee .attr stel ik de hoogte en de breedte voor de vierkanten in. Ik wilde de dat teksten in het gekleurde vierkant kwamen dus heb ik als width 100 ingesteld zodat ik later tegen de teksten 50 als width mee kan geven. Zo staan ze precies in het midden. En als laatste geef ik de kleuren mee uit de kleurenset die ik al eerder heb gebruikt. 
-
+Omdat ik met namen van continenten werk heb ik dus scaleOrdinal nodig. Deze gebruik je voor bijvoorbeeld namen. Vervolgens is de domain dus de array met continenten en de range is dezelfde kleuren set die ik eerder heb gebruikt, color verwijst ook naar deze kleurenset. Op deze manier worden de kleuren en de continenten aan elkaar gelinkt. 
 ```javascript
 //legenda vierkanten plaatsen en grootte aangeven
  g.selectAll('legendrectangles')
@@ -468,8 +464,7 @@ Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog n
     .attr('height', size)
     .style("fill", d => color(d));
 ```
-
-Ongeveer dezelfde code gebruik ik ook voor de teksten. Het verschil met deze code en de code hierboven is dat het een text aan maakt in plaats van een rect. De x waarde van de tekst staat hier op 50 zodat het in het midden komt te staan van de rect's. Bij de y as heb ik hier de waarde 285 meegeven. Dit was een goede waarde om de teksten in het midden te zetten van de y as. Als styling heb ik een witte kleur toegepast en heb ik de font size mee gegeven zodat ik dat niet in css hoef te doen. 
+Hier selecteer ik de svg met daarin alle <rect> voor de legenda. Omdat die nog niet aangemaakt zijn heb ik ze voor mijn eigen duidelijkheid de naam legendrectangles gegeven zodat ik weet wat er gebeurd. Vervolgens pakt hij de data waar hij mee gaat werken en in dit geval is dat de array met alle continenten. Voor elke array item maakt het nu een <rect> aan. Vervolgens stel ik de x en y as waardes in. De y waarde ziet er een beetje ingewikkeld uit maar wat hier gebeurd is dat de eerste <rect> op y waarde 270 begint. Om de volgende waarde eronder te zetten meet hij de size van het vierkant erboven en doet hij plus 5 zodat er afstand tussen zit. Als dit is gebeurd is i in het eerste geval 25 en veranderd d naar 295 en zo loopt het door alle <rect> heen tot er niks meer is om te loopen. in de laatste twee .attr stel ik de hoogte en de breedte voor de vierkanten in. Ik wilde de dat teksten in het gekleurde vierkant kwamen dus heb ik als width 100 ingesteld zodat ik later tegen de teksten 50 als width mee kan geven. Zo staan ze precies in het midden. En als laatste geef ik de kleuren mee uit de kleurenset die ik al eerder heb gebruikt. 
 
 ```javascript
 // Voegt voor elke vierkant een naam toe (de continenten)
@@ -484,6 +479,7 @@ g.selectAll('mylabels')
  .text(d => d)
  .style('font-size', '1.5em')
 ```
+Ongeveer dezelfde code gebruik ik ook voor de teksten. Het verschil met deze code en de code hierboven is dat het een text aan maakt in plaats van een rect. De x waarde van de tekst staat hier op 50 zodat het in het midden komt te staan van de rect's. Bij de y as heb ik hier de waarde 285 meegeven. Dit was een goede waarde om de teksten in het midden te zetten van de y as. Als styling heb ik een witte kleur toegepast en heb ik de font size mee gegeven zodat ik dat niet in css hoef te doen. 
 
 ## filter maken
 Uiteindelijk wil ik dat je kan filteren op continent. 
