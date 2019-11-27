@@ -1,3 +1,11 @@
+Ik wilde dat gebruikers in mijn grafiek zelf opties konden selecteren van welke continenten zij wilde zien. Hiervoor had ik checkboxes aangemaakt in html. In javascript probeerde ik een werkende update pattern te schrijven. Ik had al een stukje code die werkte die leg ik als eerst uit hier onder. 
+
+## Semi werkende code
+
+
+## Poging 1
+Dit was het eind resultaat van poging 1 en ik zal in kleine stukjes vertellen wat ik hiermee wilde doen. 
+
 ```javascript
 function updateFilter(){
      let newRects;
