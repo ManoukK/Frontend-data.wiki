@@ -1,4 +1,5 @@
 ```javascript
+function updateFilter(){
      let newRects;
      newRects = g.selectAll('rect')
      	.data(newData,function(d){return d;})
@@ -29,13 +30,14 @@
       .attr('y', d => yScale(yValue(d)))
       .attr('height', d => innerHeight - yScale(yValue(d)))
     
-     newRects.exit()
-					.remove();
+     newRects.exit().remove();
+}
 ```
 
      
 ```javascript
-let newData = [];
+function updateFilter(){
+     let newData = [];
      let newRects;
      const selectedContinent = this.value
      console.log(selectedContinent)
@@ -73,7 +75,7 @@ let newData = [];
         
       }else if(document.querySelectorAll('input').checked === false){
      	newData = results;
-					newRects.exit()
-					.remove();
+	newRects.exit().remove();
      }
+}
 ```
