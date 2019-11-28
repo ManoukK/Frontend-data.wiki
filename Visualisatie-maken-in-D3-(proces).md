@@ -529,7 +529,7 @@ Mijn update pattern heb ik in de link hierboven ook beschreven maar voor alle du
 
 #### Deze beschrijving komt van deze wiki page: https://github.com/ManoukK/Frontend-data/wiki/Waarom-mijn-enter,-update-en-exit-niet-is-zoals-ik-het-wil
 
-### Semi werkende code
+### Semi werkende code met een update pattern
 ```javascript
 function updateFilter(){
      const selectedContinent = this.value
