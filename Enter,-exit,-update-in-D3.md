@@ -1,11 +1,49 @@
 ## Wat is enter
+In enter creëer je voor het eerst jouw cirkels, barstaven of wat je ook wilt gebruiken in je datavisualisatie. Ik heb gebruik gemaakt van rectangles of bars als je het zo wilt noemen. Voordat de enter begint zijn er in mijn geval nog geen bars. Ik selecteer die wel om er mee te werken en nadat ik ze heb geselecteerd maak ik ze pas aan. Dit is de manier hoe d3 werkt. 
 
-## Wat is exit
+## Hoe zit mijn enter pattern in elkaar
+dit is mijn enter pattern die ik stukje voor stukje ga uitleggen. 
+```javascript
+g.selectAll('rect').data(results)
+ .enter().append('rect')
+```
+Aan het begin van mijn enter pattern roep ik alle rect's aan binnen mijn group svg. Deze bestaan nog niet. Die ga ik nog maken. Vervolgens zeg je met .data met welke data de rect's moeten werken. Dan pas worden de rect's aan gemaakt met .enter en .append. In append vertel je welke svg vorm je wilt creëren. In mijn geval zijn het rectangles maar je kan ook cirkels, lines of ellipses maken. Ellipses zijn eigenlijk "vrije" vormen. 
+
+```javascript
+ .attr('class', colorContinent)
+```
+Vervolgens geef ik een class mee die gelijk staat aan het colorContinent. Boven in mijn code heb ik colorContinent gedefineerd met de continent namen. Dus als het continent Amerika is, is de class ook Amerika. Op deze manier wilde ik ervoor zorgen dat ook de juiste kleuren worden toegevoegd aan de rect's en dat als je op een checkbox klikt er word gefilterd via deze continent classes. 
+
+```javascript
+ .attr('x', d => xScale(xValue(d)))
+ .attr('width', d => xScale.bandwidth())
+```
+Deze twee regels code zijn voor de lengte in mijn grafiek. Bij attr 'x' zeg ik tegen de rect's dat ze op de plaatsen moeten staan die overeen komen met de categorieën. De xValue staat voor de categorieën binnen de rect's. Als ik dat niet vertel gaan ze allemaal op elkaar staan en ziet het er zo uit. 
+
+![Schermafbeelding 2019-11-28 om 10 39 21](https://user-images.githubusercontent.com/45541885/69794884-60e6e780-11cb-11ea-963e-293c8182bab9.png)
+
+De .attr 'width' is nodig om aan de rect's te vertellen dat ze de hele breedte van de group svg kunnen gebruiken. Zo worden de rect's netjes naast elkaar gezet onder de juiste categorieën.  
+
+```javascript
+ //deze onderste twee regels code van: 
+ //https://codepen.io/bclinkinbeard/pen/aqOLNq?editors=1010 
+ //Dit 'invert' de bars omdat 0 eigenlijk boven is. 
+ .attr('y', d => yScale(yValue(d)))
+ .attr('height', d => innerHeight - yScale(yValue(d)))
+```
+
+
+```javascript
+ //dit maakt het gestacked omdat ik nu kleuren aan de continenten geef binnen een categorie
+ .style('fill', d => color(colorContinent(d)));
+```
+
 
 ## Wat is update
 
-## Hoe zit mijn enter pattern in elkaar
 
 ## Hoe zit mijn update pattern in elkaar
 
 ## Hoe zit mijn exit pattern in elkaar
+
+## Wat is exit
