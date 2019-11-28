@@ -66,26 +66,30 @@ Vervolgens selecteer ik hier alle gemaakte rect's. De data waarmee gewerkt gaat 
 ```javascript
       .attr('class', colorContinent)
 ```
-
+Hier geef ik weer de class mee van de colorContinent want verder in mijn code wil ik daar kleuren aan hangen. Dit werkt nog niet optimaal en zal er later nog naar kijken dus wellicht dat dit stukje kan veranderen. Als dat zo is kan je het terug vinden in mijn wiki over hoe mijn d3 code is opgebouwd. 
 
 ```javascript
       .attr('x', d => xScale(xValue(d)))
       .attr('width', d => xScale.bandwidth())
 ```
+Hier geef ik de x en width waarde mee. Deze code staat ook in mijn enter pattern. Dit moet je hier weer aangeven zodat de rect's weten waar ze weer moeten staan. Als dit er niet in staat worden er ook geen rect's getoond. 
 
 ```javascript
       .attr('y', d => yScale(yValue(d)))
       .attr('height', d => innerHeight - yScale(yValue(d)))
 ```
+Hier geld hetzelfde als erboven. Deze code staat ook in mijn enter pattern. Dit moet je ook hier weer meegeven zodat het weet hoe hoog de rect's moeten worden. Deze herhaling kan je volgens mij met merge oplossen maar ik heb er niet voor gekozen omdat ik het mezelf niet te ingewikkeld wilde maken. 
 
 ```javascript
       .style('fill', colorContinent)
 ```
+Hier geef ik de kleuren mee die bij de continenten horen. Dit stukje code werkt nog niet helemaal dus het kan nog veranderen. 
 
 ```javascript
       .exit().remove();
 };
 ```
+Aan het einde van mijn update pattern remove ik alle rect's die overbodig zijn. Dit zijn de rect's die niet mee gefilterd worden. 
 
 # Wat is exit
 Exit gebruik je om alles te verwijderen wat overbodig is. Zo blijven er geen rect's staan die jij niet wilt .exit komt samen met remove. Die er dus voor zorgt dat de overbodige svg elementen worden verwijderd. .exit().remove(); komt altijd aan het einde van jouw update pattern te staan omdat je niet wilt dat het en update en de oude dingen nog laat staan. 
