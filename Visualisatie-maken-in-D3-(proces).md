@@ -525,6 +525,11 @@ Uiteindelijk heb ik een filter die semi werkt. Het is niet precies wat ik wil. H
 ```
 Ik heb nu gekozen voor radio buttons zodat het voor de gebruiker nu logischer is wat er gebeurd. Als ik checkboxes gebruikte veranderde mijn grafiek ook steeds als je een checkbox uit zette. Dit was ook niet de bedoeling. Dit is misschien wel een goedkope oplossing maar voor bij deze update pattern wel het beste.
 
+Dankzij de radio buttons kunnen gebruikers nu maar een continent aanklikken. Dat ziet er nu zo uit: 
+
+![Schermafbeelding 2019-11-28 om 14 05 58](https://user-images.githubusercontent.com/45541885/69808621-40795600-11e8-11ea-8d83-32d171f9da15.png)
+
+
 Mijn update pattern heb ik in de link hierboven ook beschreven maar voor alle duidelijkheid zal ik de beschrijving ook hieronder zetten. 
 
 #### Deze beschrijving komt van deze wiki page: https://github.com/ManoukK/Frontend-data/wiki/Waarom-mijn-enter,-update-en-exit-niet-is-zoals-ik-het-wil
@@ -565,4 +570,31 @@ Hier geef ik dezelfde waardes mee aan de rect's als wanneer ik ze voor het eerst
 ```
 Vervolgens remove ik alle overbodige rect's die niet overeen komen met het filter systeem. Zo zie je alleen de rect's die je wilt zien. 
 
+Ik heb nu ook gefixed dat de kleuren aansluiten op het continent waar je op klikt. Ik had eerst dit met deze regels code: 
+#### Dit zit in mijn update function 
+```javascript
+g.selectAll('rect')
+ .data(results.filter(row => colorContinent(row) === selectedContinent))
+ .attr('class', colorContinent)
+ .attr('x', d => xScale(xValue(d)))
+ .attr('width', d => xScale.bandwidth())
+ .attr('y', d => yScale(yValue(d)))
+ .attr('height', d => innerHeight - yScale(yValue(d)))
+ .style('fill', colorContinent)
+ .exit().remove();
+```
 
+![Schermafbeelding 2019-11-28 om 14 09 25](https://user-images.githubusercontent.com/45541885/69808842-c6959c80-11e8-11ea-98fb-83bf2d2f3568.png)
+
+Het probleem lag hem in de .style. Daar gaf ik alleen colorContinent aan maar ik moest juist wat extra code toevoegen om het te laten werken. En zoals de rest van de code binnen deze selectAll moest die code overeen komen met wat ik al eerder had geschreven wanneer ik voor het eerst alle rect's aanmaak. Deze regel: 
+```javascript
+.style('fill', colorContinent)
+```
+moest ik vervangen voor deze regel: 
+```javascript
+.style('fill', d => color(colorContinent(d)))
+```
+En nu ziet er er netjes uit met verschillende kleuren
+
+![Schermafbeelding 2019-11-28 om 14 12 59](https://user-images.githubusercontent.com/45541885/69809055-399f1300-11e9-11ea-9dff-ad6f1a9c8fb1.png)
+![Schermafbeelding 2019-11-28 om 14 13 06](https://user-images.githubusercontent.com/45541885/69809063-402d8a80-11e9-11ea-9607-d0fbcad88c4f.png)
