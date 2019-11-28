@@ -1,3 +1,6 @@
+#### note:
+Ik had geprobeerd mijn update pattern zo te maken dat je meerdere continenten tegelijkertijd kon laten zien. Dit is helaas niet gelukt. Mijn proces van dit probleem kan je hier lezen: https://github.com/ManoukK/Frontend-data/wiki/Waarom-mijn-enter,-update-en-exit-niet-is-zoals-ik-het-wil
+
 # Wat is enter
 In enter creëer je voor het eerst jouw cirkels, barstaven of wat je ook wilt gebruiken in je datavisualisatie. Ik heb gebruik gemaakt van rectangles of bars als je het zo wilt noemen. Voordat de enter begint zijn er in mijn geval nog geen bars. Ik selecteer die wel om er mee te werken en nadat ik ze heb geselecteerd maak ik ze pas aan. Dit is de manier hoe d3 werkt. 
 
