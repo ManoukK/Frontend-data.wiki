@@ -49,20 +49,24 @@ Dit is mijn update pattern die ik nu stap voor stap ga uitleggen
  d3.selectAll('input').data(results)
   	.on('change', updateFilter);
 ```
+Voordat mijn update pattern gaat werken moet ik alle inputs in mijn html aanroepen. Dat doe ik met selectAll. Ik geef de data results me en zet er een event listener op door .on te gebruiken. Elke keer als het nu veranderd word dat gezien en word de function updateFilter uitgevoerd. 
 
 ```javascript
 function updateFilter(){
     const selectedContinent = this.value
 ```
+Aan het begin van de update function zeg ik dat de selectedContinent this.value is. Dit betekend dat er buiten de scope word gekeken en de value afhankelijk is van waar op geklikt is. 
 
 ```javascript
     g.selectAll('rect')
       .data(results.filter(row => colorContinent(row) === selectedContinent))
 ```
+Vervolgens selecteer ik hier alle gemaakte rect's. De data waarmee gewerkt gaat worden word gefilterd door het volgende: er word gekeken naar de rij van colorContinent, waar de continent values instaan, als deze value gelijk is aan de geselecteerde continent 
 
 ```javascript
       .attr('class', colorContinent)
 ```
+
 
 ```javascript
       .attr('x', d => xScale(xValue(d)))
