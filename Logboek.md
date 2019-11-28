@@ -121,9 +121,12 @@
 - Vandaag heb ik documentatie issues weggewerkt. 
 - Ik heb in mijn code de checkboxes vervangen voor radio buttons zodat het voor de gebruiker wat logischer werkt. 
 - Ik heb mijn enter, update ect. beschreven en uitgewerkt. 
+- Tooltip toegevoegd
+- Ik heb mijn code nu online staan via github pages 
 
 #### Wat ging goed?
 - Het schrijven ging wel lekker. Ik besefte wel dat ik wat meer moest schrijven dan ik dacht maar ik denk dat het wel goed gaat komen. 
+- De tooltip toevoegen ging goed! Het was best makkelijk om het toe te voegen. Ik dacht dat het moeilijker zou zijn. 
 
 #### Wat ging moeilijk?
 - Ik heb nog veel issues open staan die ik heel graag wil fixen, vooral in code. Alleen ik heb daar te weinig tijd voor en dat vind ik best jammer. Maar nu wil ik mijn focus leggen op mijn documentatie. 
