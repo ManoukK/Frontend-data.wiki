@@ -1,4 +1,4 @@
-## Wat is enter
+# Wat is enter
 In enter creëer je voor het eerst jouw cirkels, barstaven of wat je ook wilt gebruiken in je datavisualisatie. Ik heb gebruik gemaakt van rectangles of bars als je het zo wilt noemen. Voordat de enter begint zijn er in mijn geval nog geen bars. Ik selecteer die wel om er mee te werken en nadat ik ze heb geselecteerd maak ik ze pas aan. Dit is de manier hoe d3 werkt. 
 
 ## Hoe zit mijn enter pattern in elkaar
@@ -39,11 +39,11 @@ De .attr 'width' is nodig om aan de rect's te vertellen dat ze de hele breedte v
 ```
 
 
-## Wat is update
+# Wat is update
 
 
 ## Hoe zit mijn update pattern in elkaar
 
-## Hoe zit mijn exit pattern in elkaar
+# Wat is exit
 
-## Wat is exit
+## Hoe zit mijn exit pattern in elkaar
