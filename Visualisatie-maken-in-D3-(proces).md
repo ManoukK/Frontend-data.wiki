@@ -570,6 +570,7 @@ Hier geef ik dezelfde waardes mee aan de rect's als wanneer ik ze voor het eerst
 ```
 Vervolgens remove ik alle overbodige rect's die niet overeen komen met het filter systeem. Zo zie je alleen de rect's die je wilt zien. 
 
+## Kleuren zijn nu goed geordend 
 Ik heb nu ook gefixed dat de kleuren aansluiten op het continent waar je op klikt. Ik had eerst dit met deze regels code: 
 #### Dit zit in mijn update function 
 ```javascript
