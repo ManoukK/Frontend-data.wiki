@@ -660,17 +660,18 @@ Dit is het eerste deel van de "styling" van de tooltip. Hier geef je aan dat op 
 Dit stukje is hetzelfde als de code hierboven alleen dan voor de y-as. Hier word volgens mij dus gekeken naar waar de muis zich om de y-as bevind en opzichte van de hoogte van het scherm en door hier -70px aan mee te geven zeg je hoe hoog de tooltip moet staan van de muis af. 
 
 ```javascript
-//het moet inline block zijn omdat je er zo width, height, margins en paddings aan kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
  .style('display', 'inline-block')
 ```
-In deze styling word van de div, die voor de tooltip aan het begin is aangemaakt, een inline block gemaakt. Dit moet zodat je voor het blokje  
+In deze styling word van de div, die voor de tooltip aan het begin is aangemaakt, een inline block gemaakt. Dit moet zodat je voor het blokje  de width, height, margins en paddings kan toevoegen. Daarnaast neemt heb nu dan ook geen ruimte in beslag zoals een block wel zou doen. 
 
 ```javascript
 //tekst in het blokje
  .html((colorContinent(d)) + '<br>' + (yValue(d)) + ' objecten')
 })
 ```
+Dit stukje code zorgt voor de teksten in de tooltip. Ik heb ingesteld dat je de continent namen kan zien en het aantal objecten. Met + ' objecten' schrijf ik achter het getal nog dat het een object is. 
 
 ```javascript
 .on('mouseout', function(d){ tooltip.style('display', 'none');});
 ```
+Als de muis buiten de rect staat word de mouseout geactiveerd met een event listener en word de tooltip niet meer zichtbaar door display none. 
