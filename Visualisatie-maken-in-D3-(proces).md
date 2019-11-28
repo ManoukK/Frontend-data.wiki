@@ -632,3 +632,42 @@ var tooltip = d3.select("body").append("div").attr("class", "toolTip");
 Het ziet er nu zo uit en ik wil het nog een beetje stijlen naar mijn eigen hand. Zodra ik dat heb wil ik de uiteindelijke code uitleggen. 
 
 ![Schermafbeelding 2019-11-28 om 14 35 15](https://user-images.githubusercontent.com/45541885/69810499-54bf5200-11ec-11ea-8fd1-f2380d64faf3.png)
+
+Dit is hoe het er nu bij mij uit ziet: 
+
+![Schermafbeelding 2019-11-28 om 15 31 11](https://user-images.githubusercontent.com/45541885/69814287-2a719280-11f4-11ea-830d-94e2db73c65e.png)
+
+Dit zijn de stukjes code die erachter zitten:
+```javascript
+const tooltip = d3.select('body').append('div').attr('class', 'toolTip');
+```
+
+```javascript
+.on('mousemove', function(d){
+ tooltip
+```
+
+```javascript
+//zet het in het midden van waar de muis is
+ .style('left', d3.event.pageX - 50 + 'px')
+```
+
+```javascript
+//de hoogte van waar het boven de muis zweeft gerekend vanaf het midden van de popup
+ .style('top', d3.event.pageY - 70 + 'px')
+```
+
+```javascript
+//het moet inline block zijn omdat je er zo width, height, margins en paddings aan kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
+ .style('display', 'inline-block')
+```
+
+```javascript
+//tekst in het blokje
+ .html((colorContinent(d)) + '<br>' + (yValue(d)) + ' objecten')
+})
+```
+
+```javascript
+.on('mouseout', function(d){ tooltip.style('display', 'none');});
+```
