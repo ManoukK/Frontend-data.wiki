@@ -599,3 +599,33 @@ En nu ziet er er netjes uit met verschillende kleuren
 
 ![Schermafbeelding 2019-11-28 om 14 12 59](https://user-images.githubusercontent.com/45541885/69809055-399f1300-11e9-11ea-9dff-ad6f1a9c8fb1.png)
 ![Schermafbeelding 2019-11-28 om 14 13 06](https://user-images.githubusercontent.com/45541885/69809063-402d8a80-11e9-11ea-9607-d0fbcad88c4f.png)
+
+## Tooltip toevoegen
+Ik heb een tooltip toegevoegd. De link had ik gekregen van Wiebe. Hij had deze ook gebruikt en ik vond het wel heel mooi bij hem. Dit is de link: https://bl.ocks.org/alandunning/274bf248fd0f362d64674920e85c1eb7
+
+#### voorbeeld code
+```javascript
+var tooltip = d3.select("body").append("div").attr("class", "toolTip");
+
+.on("mousemove", function(d){
+  tooltip
+    .style("left", d3.event.pageX - 50 + "px")
+    .style("top", d3.event.pageY - 70 + "px")
+    .style("display", "inline-block")
+    .html((d.area) + "<br>" + "£" + (d.value));
+     })
+    .on("mouseout", function(d){ tooltip.style("display", "none");});
+```
+
+```css
+.toolTip {
+  position: absolute;
+  display: none;
+  min-width: 80px;
+  height: auto;
+  background: none repeat scroll 0 0 #ffffff;
+  border: 1px solid #6F257F;
+  padding: 14px;
+  text-align: center;
+}
+```
