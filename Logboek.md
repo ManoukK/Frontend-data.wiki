@@ -91,4 +91,39 @@
 - Nu heb ik een basis update pattern en het werkt nu in de console. 
 
 #### Wat ging moeilijk?
-- Het lukte maar niet om code te vinden die ik kon gebruiken. Dat heeft mij heel veel tijd gekost. Ik heb wel sommige losse stukjes kunnen pakken, het meeste van Laurens
+- Het lukte maar niet om code te vinden die ik kon gebruiken. Dat heeft mij heel veel tijd gekost. Ik heb wel sommige losse stukjes kunnen pakken, het meeste kwam van Laurens maar dit werkte niet. Toen had ik het aan Laurens gevraagd en hij schreef voor mij een stukje code als opzet voor mijn update pattern. 
+
+## Dinsdag 26/11/19
+#### Wat waren mijn stappen vandaag?
+- Ik heb mijn readme geschreven. Ik kon er nog  niet alles in zetten maar wel al het meeste. 
+- We hadden peerreviews. Ik kreeg van Lennart en Kris feedback. Dat was heel nuttig en fijn! 
+- Ik had mijn issues na de peerreviews even gesorteerd met labels en al wat kleine issues weggewerkt. 
+- Ik heb een beetje aan mijn update pattern gezeten en deze wat aangepast. De basis werkt nu. Morgen wil ik kijken hoe je meerder continenten kan aan en uit zetten. 
+
+#### Wat ging goed?
+- De peerreviews gingen goed. Ik heb er veel aan gehad!
+
+#### Wat ging moeilijk?
+- Niks ging eigenlijk slecht vandaag. 
+
+## Woensdag 27/11/19
+#### Wat waren mijn stappen vandaag?
+- Vandaag heb ik de hele dag aan mijn update pattern gezeten. Dit was echt een drama. Uiteindelijk kwamen Robert en Kris er ook niet uit en heb ik de basis nu zo gelaten. Het werkt nu niet helemaal hoe ik zou willen maar het doet in ieder geval iets!
+
+#### Wat ging goed?
+- Niks
+
+#### Wat ging moeilijk?
+- De hele update pattern werkte niet hoe ik zou willen. Hier kan je mijn proces zien van wat ik probeerde en welke bronnen ik heb gebruikt. https://github.com/ManoukK/Frontend-data/wiki/Waarom-mijn-enter,-update-en-exit-niet-is-zoals-ik-het-wil
+
+## Donderdag 28/11/19
+#### Wat waren mijn stappen vandaag?
+- Vandaag heb ik documentatie issues weggewerkt. 
+- Ik heb in mijn code de checkboxes vervangen voor radio buttons zodat het voor de gebruiker wat logischer werkt. 
+- Ik heb mijn enter, update ect. beschreven en uitgewerkt. 
+
+#### Wat ging goed?
+- Het schrijven ging wel lekker. Ik besefte wel dat ik wat meer moest schrijven dan ik dacht maar ik denk dat het wel goed gaat komen. 
+
+#### Wat ging moeilijk?
+- Ik heb nog veel issues open staan die ik heel graag wil fixen, vooral in code. Alleen ik heb daar te weinig tijd voor en dat vind ik best jammer. Maar nu wil ik mijn focus leggen op mijn documentatie. 
