@@ -641,26 +641,29 @@ Dit zijn de stukjes code die erachter zitten:
 ```javascript
 const tooltip = d3.select('body').append('div').attr('class', 'toolTip');
 ```
+Boven in mijn code maak ik een const aan voor de tooptip. Hierin word de tooltip gecreëerd alleen het bestaat pas als je de tooltip gebruikt.  
 
 ```javascript
 .on('mousemove', function(d){
  tooltip
 ```
+Hier word de tooltip gemaakt. Dit gebeurd in de function die data meekrijgt als parameter. Door .on te gebruiken maak je een event listener aan die luistert wanneer de muis ergens overheen gaat. In mijn geval zijn dat de rect's die ik aanmaak voor de bar chart. Daarom heb ik deze tooltip code onder mijn enter pattern gezet. Daarna zeg je nog dat je een tooltip wilt door heel simpel tooltip te schrijven. 
 
 ```javascript
-//zet het in het midden van waar de muis is
  .style('left', d3.event.pageX - 50 + 'px')
 ```
+Dit is het eerste deel van de "styling" van de tooltip. Hier geef je aan dat op de x waarde de tooltip in het midden van je muis moet komen te staan. Het is belangrijk dat je aangeeft waar jouw tooltip moet komen omdat het anders niet werkt. Dan weet de tooltip ook niet waar hij moet staan. Als ik het goed begrijp rekent de pageX elke keer de x waarde van jouw muis uit zodat het weet waar de muis zich bevind ten opzichte van de linkerkant van het scherm en waar de tooltip zich op de x as moet plaatsen. 
 
 ```javascript
-//de hoogte van waar het boven de muis zweeft gerekend vanaf het midden van de popup
  .style('top', d3.event.pageY - 70 + 'px')
 ```
+Dit stukje is hetzelfde als de code hierboven alleen dan voor de y-as. Hier word volgens mij dus gekeken naar waar de muis zich om de y-as bevind en opzichte van de hoogte van het scherm en door hier -70px aan mee te geven zeg je hoe hoog de tooltip moet staan van de muis af. 
 
 ```javascript
 //het moet inline block zijn omdat je er zo width, height, margins en paddings aan kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
  .style('display', 'inline-block')
 ```
+In deze styling word van de div, die voor de tooltip aan het begin is aangemaakt, een inline block gemaakt. Dit moet zodat je voor het blokje  
 
 ```javascript
 //tekst in het blokje
