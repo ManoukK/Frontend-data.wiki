@@ -2,24 +2,39 @@ Ik wilde dat gebruikers in mijn grafiek zelf opties konden selecteren van welke 
 
 ## Semi werkende code
 ```javascript
-	function updateFilter(){
-     console.log(this)
+function updateFilter(){
      const selectedContinent = this.value
-     console.log(selectedContinent)
-     console.log(results.filter(row => colorContinent(row) === selectedContinent))
-     
+```
+Dit is het begin van mijn update function. Hier geef ik aan dat die const moet kijken naar de value die aan word geroepen buiten de scope. Als ik nu op een checkbox klikt ziet hij dat door de this.value en die word hier in deze function meegegeven. 
+
+```javascript
      g.selectAll('rect')
      //pakt de rij colorcontinent wat continent is en daarvan matched ie de selecteerde continetn
      	.data(results.filter(row => colorContinent(row) === selectedContinent))
+```
+Vervolgens selecteer ik alle rect's die binnen de group van de svg vallen. Dit zijn gewoon de rect's er al staan. Die worden aan het begin aangemaakt. Vervolgens geef ik aan met welke data er gewerkt moet worden. Deze code lijkt misschien een beetje ingewikkeld maar wat hier gebeurd is dat er een filter word gemaakt op de resultaten waarmee ik werk. Ik pak de row/rij waarbij de colorContinent gelijk staan aan de selectedContinent. Er word dus gekeken of in de rij van colorContinent wat continent is de values overeen komen van de checkbox waar op geklikt is. De rest worden verwijderd die niet overeen komen met de match. Als je dit zou console loggen zo het er zo uit zien: 
+
+![Schermafbeelding 2019-11-28 om 10 03 53](https://user-images.githubusercontent.com/45541885/69792324-b371d500-11c6-11ea-8df4-a0031300ad14.png)
+
+```javascript
      	.attr('class', colorContinent)
-      .attr('x', d => xScale(xValue(d)))
-      .attr('width', d => xScale.bandwidth())
-      .attr('y', d => yScale(yValue(d)))
-  		.attr('height', d => innerHeight - yScale(yValue(d)))
+```
+Vervolgens geef ik een class mee die ik eerder aan de rect's ook mee gaf. Hiermee wil ik de juiste kleuren mee geven. Tot nu toe is dat nog niet gelukt maar daar ga ik nog naar kijken. 
+
+```javascript
+        .attr('x', d => xScale(xValue(d)))
+        .attr('width', d => xScale.bandwidth())
+        .attr('y', d => yScale(yValue(d)))
+        .attr('height', d => innerHeight - yScale(yValue(d)))
      	.style('fill', colorContinent)
+```
+Hier geef ik dezelfde waardes mee aan de rect's als wanneer ik ze voor het eerst aanmaak. Dit is nodig omdat ze nu weer de positie per rect moeten bepalen omdat ze anders niet weten waar ze moeten staan en hoe hoog ze moeten worden.
+
+```javascript
      	.exit().remove();
 };
 ```
+Vervolgens remove ik alle overbodige rect's die niet overeen komen met het filter systeem. Zo zie je alleen de rect's die je wilt zien. 
 
 ## Poging 1
 Dit was het eind resultaat van poging 1 en ik zal in kleine stukjes vertellen wat ik hiermee wilde doen. 
@@ -95,3 +110,11 @@ Na de if komt er een else if voor als de checked value false is. Dat betekend da
 
 ## Geen oplossing voor mijn probleem
 Helaas zat niet niet de oplossing tussen die ik wilde. Het probleem was dat ik 5 verschillende checkboxes had die allemaal moesten kijken welke aan en uit stonden. Dit klinkt heel makkelijk maar uiteindelijk was het nog heel moeilijk om daar de juiste rect's aan te hangen en die ook te verwijderen als dat moest. Kris en Robert hadden mij geholpen om een oplossing te bedenken maar tevergeefs. Daarom heb ik maar besloten om de code die ik bovenaan uitleg te gebruiken zodat ik in ieder geval mijn idee (soort van) kan laten zien. 
+
+## Bronnen
+- http://jonathansoma.com/tutorials/d3/clicking-and-hovering/
+- https://stackoverflow.com/questions/19849738/checkbox-check-uncheck-using-d3
+- https://stackoverflow.com/questions/22052694/how-to-update-d3-js-bar-chart-with-new-data
+- https://observablehq.com/@d3/selection-join
+- https://bl.ocks.org/HarryStevens/7e3ec1a6722a153a5d102b6c42f4501d
+- https://bl.ocks.org/johnnygizmo/3d593d3bf631e102a2dbee64f62d9de4
