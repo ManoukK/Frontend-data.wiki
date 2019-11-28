@@ -93,5 +93,5 @@ Zodra de nieuwe data in de “bars” staan creëer ik rect’s. Nu worden de re
 ```
 Na de if komt er een else if voor als de checked value false is. Dat betekend dat de checkbox niet is aangevinkt. Als dat zo is dan blijft de newData gewoon de resultaten die worden opgehaald en worden de bars die daaronder vallen verwijderd. 
 
-## Het probleem
+## Geen oplossing voor mijn probleem
 Helaas zat niet niet de oplossing tussen die ik wilde. Het probleem was dat ik 5 verschillende checkboxes had die allemaal moesten kijken welke aan en uit stonden. Dit klinkt heel makkelijk maar uiteindelijk was het nog heel moeilijk om daar de juiste rect's aan te hangen en die ook te verwijderen als dat moest. Kris en Robert hadden mij geholpen om een oplossing te bedenken maar tevergeefs. Daarom heb ik maar besloten om de code die ik bovenaan uitleg te gebruiken zodat ik in ieder geval mijn idee (soort van) kan laten zien. 
