@@ -629,3 +629,6 @@ var tooltip = d3.select("body").append("div").attr("class", "toolTip");
   text-align: center;
 }
 ```
+Het ziet er nu zo uit en ik wil het nog een beetje stijlen naar mijn eigen hand. Zodra ik dat heb wil ik de uiteindelijke code uitleggen. 
+
+![Schermafbeelding 2019-11-28 om 14 35 15](https://user-images.githubusercontent.com/45541885/69810499-54bf5200-11ec-11ea-8fd1-f2380d64faf3.png)
