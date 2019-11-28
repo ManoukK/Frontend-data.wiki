@@ -20,7 +20,7 @@ Vervolgens geef ik een class mee die gelijk staat aan het colorContinent. Boven 
 ```
 Deze twee regels code zijn voor de lengte in mijn grafiek. Bij attr 'x' zeg ik tegen de rect's dat ze op de plaatsen moeten staan die overeen komen met de categorieën. De xValue staat voor de categorieën binnen de rect's. Als ik dat niet vertel gaan ze allemaal op elkaar staan en ziet het er zo uit. 
 
-![Schermafbeelding 2019-11-28 om 10 39 21](https://user-images.githubusercontent.com/45541885/69794884-60e6e780-11cb-11ea-963e-293c8182bab9.png)
+![Schermafbeelding 2019-11-28 om 10 42 54](https://user-images.githubusercontent.com/45541885/69795112-da7ed580-11cb-11ea-92a5-a428447fe093.png)
 
 De .attr 'width' is nodig om aan de rect's te vertellen dat ze de hele breedte van de group svg kunnen gebruiken. Zo worden de rect's netjes naast elkaar gezet onder de juiste categorieën.  
 
@@ -31,19 +31,57 @@ De .attr 'width' is nodig om aan de rect's te vertellen dat ze de hele breedte v
  .attr('y', d => yScale(yValue(d)))
  .attr('height', d => innerHeight - yScale(yValue(d)))
 ```
-
+Deze twee regels code zijn voor de hoogte van mijn grafiek. In .attr 'height' word er gekeken naar de nummers naast de y-as. De y geeft aan waar de rect's beginnen. Dit kan dus aan de bovenkant of aan de onderkant zitten. Dit hangt af van de .attr 'height'. In height geef ik aan dat de y onderaan moet beginnen. 
 
 ```javascript
  //dit maakt het gestacked omdat ik nu kleuren aan de continenten geef binnen een categorie
  .style('fill', d => color(colorContinent(d)));
 ```
-
+Hierin stel ik de fill op de colorContinent. Met een stukje code haal ik een array met kleuren op. Nu krijgen alle kleuren met dezelfde class ook dezelfde kleurwaarde. 
 
 # Wat is update
-
+In een update pattern worden de (in mijn geval) rect's erdoorheen geloopt en krijgt het andere waardes mee waardoor je met interactie nieuwe dingen kunt laten zien binnen jouw data visualisatie. Het is belangrijk dat de bestaande waardes worden geüpdate in plaats dat het eerst word verwijderd en vervolgens nieuwe waardes mee krijgt. Want anders word niks geüpdate.  
 
 ## Hoe zit mijn update pattern in elkaar
+Dit is mijn update pattern die ik nu stap voor stap ga uitleggen
+
+```javascript
+ d3.selectAll('input').data(results)
+  	.on('change', updateFilter);
+```
+
+```javascript
+function updateFilter(){
+    const selectedContinent = this.value
+```
+
+```javascript
+    g.selectAll('rect')
+      .data(results.filter(row => colorContinent(row) === selectedContinent))
+```
+
+```javascript
+      .attr('class', colorContinent)
+```
+
+```javascript
+      .attr('x', d => xScale(xValue(d)))
+      .attr('width', d => xScale.bandwidth())
+```
+
+```javascript
+      .attr('y', d => yScale(yValue(d)))
+      .attr('height', d => innerHeight - yScale(yValue(d)))
+```
+
+```javascript
+      .style('fill', colorContinent)
+```
+
+```javascript
+      .exit().remove();
+};
+```
 
 # Wat is exit
-
-## Hoe zit mijn exit pattern in elkaar
+Exit gebruik je om alles te verwijderen wat overbodig is. Zo blijven er geen rect's staan die jij niet wilt .exit komt samen met remove. Die er dus voor zorgt dat de overbodige svg elementen worden verwijderd. .exit().remove(); komt altijd aan het einde van jouw update pattern te staan omdat je niet wilt dat het en update en de oude dingen nog laat staan. 
