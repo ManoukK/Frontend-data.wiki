@@ -482,4 +482,87 @@ g.selectAll('mylabels')
 Ongeveer dezelfde code gebruik ik ook voor de teksten. Het verschil met deze code en de code hierboven is dat het een text aan maakt in plaats van een rect. De x waarde van de tekst staat hier op 50 zodat het in het midden komt te staan van de rect's. Bij de y as heb ik hier de waarde 285 meegeven. Dit was een goede waarde om de teksten in het midden te zetten van de y as. Als styling heb ik een witte kleur toegepast en heb ik de font size mee gegeven zodat ik dat niet in css hoef te doen. 
 
 ## filter maken
-Uiteindelijk wil ik dat je kan filteren op continent. 
+Uiteindelijk wil ik dat je kan filteren op continent. Ik heb hier heel lang mee gestruggled omdat ik elke keer maar niet kreeg wat ik wilde. Hiervoor had ik in mijn html checkboxes aangemaakt die er zo uit zagen: 
+```html
+<form>
+  <input type="checkbox" id="continent1" class="Amerika" name="continent" value="Amerika"> 
+  <label for="continent1">Amerika</label>
+     
+  <input type="checkbox" id="continent2" class="Azië" name="continent" value="Azië"> 
+  <label for="continent2">Azië</label>
+     
+  <input type="checkbox" id="continent3" class="Afrika" name="continent" value="Afrika">
+  <label for="continent3">Afrika</label>
+     
+  <input type="checkbox" id="continent4" class="Oceanië" name="continent" value="Oceanië">
+  <label for="continent4">Oceanië</label>
+     
+  <input type="checkbox" id="continent5" class="Eurazië" name="continent" value="Eurazië">
+  <label for="continent5">Eurazië</label>
+</form>
+```
+Hier in de wiki kan lezen wat ik heb geprobeerd om het resultaat te krijgen wat ik wilde. https://github.com/ManoukK/Frontend-data/wiki/Waarom-mijn-enter,-update-en-exit-niet-is-zoals-ik-het-wil
+
+Uiteindelijk heb ik een filter die semi werkt. Het is niet precies wat ik wil. Hiervoor heb ik deze html code geschreven: 
+
+```html
+<form>
+  <input type="radio" id="continent1" class="Amerika" name="continent" value="Amerika"> 
+  <label for="continent1">Amerika</label>
+     
+  <input type="radio" id="continent2" class="Azië" name="continent" value="Azië"> 
+  <label for="continent2">Azië</label>
+     
+  <input type="radio" id="continent3" class="Afrika" name="continent" value="Afrika">
+  <label for="continent3">Afrika</label>
+     
+  <input type="radio" id="continent4" class="Oceanië" name="continent" value="Oceanië">
+  <label for="continent4">Oceanië</label>
+     
+  <input type="radio" id="continent5" class="Eurazië" name="continent" value="Eurazië">
+  <label for="continent5">Eurazië</label>
+</form>
+```
+Ik heb nu gekozen voor radio buttons zodat het voor de gebruiker nu logischer is wat er gebeurd. Als ik checkboxes gebruikte veranderde mijn grafiek ook steeds als je een checkbox uit zette. Dit was ook niet de bedoeling. Dit is misschien wel een goedkope oplossing maar voor bij deze update pattern wel het beste.
+
+Mijn update pattern heb ik in de link hierboven ook beschreven maar voor alle duidelijkheid zal ik de beschrijving ook hieronder zetten. 
+
+#### Deze beschrijving komt van deze wiki page: https://github.com/ManoukK/Frontend-data/wiki/Waarom-mijn-enter,-update-en-exit-niet-is-zoals-ik-het-wil
+
+### Semi werkende code
+```javascript
+function updateFilter(){
+     const selectedContinent = this.value
+```
+Dit is het begin van mijn update function. Hier geef ik aan dat die const moet kijken naar de value die aan word geroepen buiten de scope. Als ik nu op een checkbox klikt ziet hij dat door de this.value en die word hier in deze function meegegeven. 
+
+```javascript
+     g.selectAll('rect')
+     //pakt de rij colorcontinent wat continent is en daarvan matched ie de selecteerde continetn
+     	.data(results.filter(row => colorContinent(row) === selectedContinent))
+```
+Vervolgens selecteer ik alle rect's die binnen de group van de svg vallen. Dit zijn gewoon de rect's er al staan. Die worden aan het begin aangemaakt. Vervolgens geef ik aan met welke data er gewerkt moet worden. Deze code lijkt misschien een beetje ingewikkeld maar wat hier gebeurd is dat er een filter word gemaakt op de resultaten waarmee ik werk. Ik pak de row/rij waarbij de colorContinent gelijk staan aan de selectedContinent. Er word dus gekeken of in de rij van colorContinent wat continent is de values overeen komen van de checkbox waar op geklikt is. De rest worden verwijderd die niet overeen komen met de match. Als je dit zou console loggen zo het er zo uit zien: 
+
+![Schermafbeelding 2019-11-28 om 10 03 53](https://user-images.githubusercontent.com/45541885/69792324-b371d500-11c6-11ea-8df4-a0031300ad14.png)
+
+```javascript
+     	.attr('class', colorContinent)
+```
+Vervolgens geef ik een class mee die ik eerder aan de rect's ook mee gaf. Hiermee wil ik de juiste kleuren mee geven. Tot nu toe is dat nog niet gelukt maar daar ga ik nog naar kijken. 
+
+```javascript
+        .attr('x', d => xScale(xValue(d)))
+        .attr('width', d => xScale.bandwidth())
+        .attr('y', d => yScale(yValue(d)))
+        .attr('height', d => innerHeight - yScale(yValue(d)))
+     	.style('fill', colorContinent)
+```
+Hier geef ik dezelfde waardes mee aan de rect's als wanneer ik ze voor het eerst aanmaak. Dit is nodig omdat ze nu weer de positie per rect moeten bepalen omdat ze anders niet weten waar ze moeten staan en hoe hoog ze moeten worden.
+
+```javascript
+     	.exit().remove();
+};
+```
+Vervolgens remove ik alle overbodige rect's die niet overeen komen met het filter systeem. Zo zie je alleen de rect's die je wilt zien. 
+
+
