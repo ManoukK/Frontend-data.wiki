@@ -38,27 +38,25 @@ Aan het begin van de function schrijf ik een if, else. Dit doe ik omdat ik wil w
 
 Als de if door zou gaan, zou het de results filter. Door de rij colorContinent in mijn array door te laten gaan die over een komt met de geselecteerde checkbox. De rest van de data zou dan "achter blijven".
 
-```
-g.selectAll('rect').data(newData)
+```javascript
+let newRects;
+    newRects.data(newData)
           .attr('class', `bar ${colorContinent}`)
           .attr('x', d => xScale(xValue(d)))
           .attr('width', d => xScale.bandwidth())
-          //deze onderste twee regels code van: 
-          //https://codepen.io/bclinkinbeard/pen/aqOLNq?editors=1010 
-          //Dit 'invert' de bars omdat 0 eigenlijk boven is. 
           .attr('y', d => yScale(yValue(d)))
           .attr('height', d => innerHeight - yScale(yValue(d)))
-          //dit maakt het gestacked omdat ik nu kleuren aan de continenten geef binnen een categorie
           .style('fill', d => color(colorContinent(d)))
 ```
+Na de if else maak ik nieuwe rect's met de newData. Hier stel ik opnieuw de x en y waarde in en de hoogte en de breedte. Deze code is hetzelfde als wanneer ik voor de eerste keer de rect's aanmaak. Ook de color, fill is hetzelfde. Deze stukjes code zijn nodig omdat de rect's ander niet weten waar ze moeten staan.  
+
 ## Poging 2
 ```javascript
 function updateFilter(){
      let newData = [];
-     let newRects;
      const selectedContinent = this.value
 ```
-Aan het begin van de function definieer ik newRects, selectedContinent en newData met een lege array. Bij selectedContinent word er met this.value verwezen naar het aangeklikte checkbox. 
+Aan het begin van de function definieer ik selectedContinent en newData met een lege array. Bij selectedContinent word er met this.value verwezen naar het aangeklikte checkbox. 
 
 ```javascript
       if(document.querySelector('input').checked === true) {
@@ -80,21 +78,20 @@ Vervolgens maak ik nieuwe rect’s aan met een class .bar die werkt met de nieuw
           .attr('class', `bar ${colorContinent}`)
           .attr('x', d => xScale(xValue(d)))
           .attr('width', d => xScale.bandwidth())
-          //deze onderste twee regels code van: 
-          //https://codepen.io/bclinkinbeard/pen/aqOLNq?editors=1010 
-          //Dit 'invert' de bars omdat 0 eigenlijk boven is. 
           .attr('y', d => yScale(yValue(d)))
           .attr('height', d => innerHeight - yScale(yValue(d)))
-          //dit maakt het gestacked omdat ik nu kleuren aan de continenten geef binnen een categorie
           .style('fill', d => color(colorContinent(d)))
 ```
-Zodra de nieuwe data in de “bars” staan creëer ik rect’s. Nu worden de rect's pas echt aangemaakt met als class: bar. Deze code had ik gekopieerd van mijn code waar ik de standaard rect's aanmaak. Dit moet je erin hebben zodat de nieuwe 
+Zodra de nieuwe data in de “bars” staan creëer ik rect’s. Nu worden de rect's pas echt aangemaakt met als class: bar. Deze code had ik gekopieerd van mijn code waar ik de standaard rect's aanmaak. Dit moet je erin hebben zodat de nieuwe rect's weten waar ze komen te staan en hoe hoog ze moeten worden. 
 
 ```javascript
       }else if(document.querySelectorAll('input').checked === false){
      	newData = results;
-	newRects.exit().remove();
+	bars.exit().remove();
      }
 }
-
 ```
+Na de if komt er een else if voor als de checked value false is. Dat betekend dat de checkbox niet is aangevinkt. Als dat zo is dan blijft de newData gewoon de resultaten die worden opgehaald en worden de bars die daaronder vallen verwijderd. 
+
+## Het probleem
+Helaas zat niet niet de oplossing tussen die ik wilde. Het probleem was dat ik 5 verschillende checkboxes had die allemaal moesten kijken welke aan en uit stonden. Dit klinkt heel makkelijk maar uiteindelijk was het nog heel moeilijk om daar de juiste rect's aan te hangen en die ook te verwijderen als dat moest. Kris en Robert hadden mij geholpen om een oplossing te bedenken maar tevergeefs. Daarom heb ik maar besloten om de code die ik bovenaan uitleg te gebruiken zodat ik in ieder geval mijn idee (soort van) kan laten zien. 
