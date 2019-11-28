@@ -95,4 +95,4 @@ Hier geef ik de kleuren mee die bij de continenten horen. Dit stukje code werkt 
 Aan het einde van mijn update pattern remove ik alle rect's die overbodig zijn. Dit zijn de rect's die niet mee gefilterd worden. 
 
 # Wat is exit
-Exit gebruik je om alles te verwijderen wat overbodig is. Zo blijven er geen rect's staan die jij niet wilt .exit komt samen met remove. Die er dus voor zorgt dat de overbodige svg elementen worden verwijderd. .exit().remove(); komt altijd aan het einde van jouw update pattern te staan omdat je niet wilt dat het en update en de oude dingen nog laat staan. 
+Exit gebruik je om alles te verwijderen wat overbodig is. Zo blijven er geen rect's staan die jij niet wilt .exit komt samen met remove. Exit maakt een soort lijst/selectie van de elementen die niet (meer) gebruikt worden en remove verwijderd deze elementen daadwerkelijk. .exit().remove(); komt altijd aan het einde van jouw update pattern te staan omdat je niet wilt dat het en update en de oude dingen nog laat staan. 
